@@ -6,12 +6,14 @@ set ivar(healers,functional_clocks) [get_object_name [get_clocks -filter "name!~
 set ivar(healers,enable_healers) 1
 set ivar(healers,apply_healers) 1
 
-##cotraint 30% of tcycle (input/output delay 30% tcycle)
-set ivar(healers,default_constraint_value) 0.4
+##cotraint 60% of tcycle (input/output delay 60% tcycle)
+## giving 40% of CT  to the block
+set ivar(healers,default_constraint_value) 0.6
 
 ##cotraint for protection
+### if IOC value > 70% CT constraint it to 70%
 set ivar(healers,impossible_constraint_threshold) 0.7
-set ivar(healers,impossible_constraint_fix_value) 0.6
+set ivar(healers,impossible_constraint_fix_value) 0.7
 
 set ivar(healers,exclude_ports) ""
 #Set deafult clock to use

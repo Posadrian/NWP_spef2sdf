@@ -5,7 +5,7 @@
 
 
 #!/usr/intel/bin/python3.6.3a
-#import UsrIntel.R1
+import UsrIntel.R1
 # In[10]:
 import pandas as pd
 import sys, getopt , re

@@ -494,6 +494,12 @@ proc ::healer::fix_unconstrained_ports { args } {
 #        set default_constraint_value 0.3
 #    }    
 
+    #Setting default input constraint value to 30% of clock cycle
+    set default_ip_constraint_value 0.3
+
+    #Setting default constraint value to 30% of clock cycle
+    set default_op_constraint_value 0.3
+
 
     if { [info exists ivar(healers,default_constraint_value)] && $ivar(healers,default_constraint_value) ne ""} {
         if { ![info exists ivar(healers,default_ip_constraint_value)] } {
@@ -507,8 +513,8 @@ proc ::healer::fix_unconstrained_ports { args } {
 
     }    
 
-    #Setting default constraint value to 30% of clock cycle
-    set default_ip_constraint_value 0.3
+
+
     if { [info exists ivar(healers,default_ip_constraint_value)] && $ivar(healers,default_ip_constraint_value) ne ""} {
         echo "Setting default input constraint value to $ivar(healers,default_ip_constraint_value)"
         set default_ip_constraint_value $ivar(healers,default_ip_constraint_value)
@@ -519,8 +525,6 @@ proc ::healer::fix_unconstrained_ports { args } {
     }    
 
     
-    #Setting default constraint value to 30% of clock cycle
-    set default_op_constraint_value 0.3
     if { [info exists ivar(healers,default_op_constraint_value)] && $ivar(healers,default_op_constraint_value) ne ""} {
         echo "Setting default output constraint value to $ivar(healers,default_op_constraint_value)"
         set default_op_constraint_value $ivar(healers,default_op_constraint_value)

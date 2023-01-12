@@ -9,6 +9,8 @@ set ivar(healers,apply_healers) 1
 ##cotraint 60% of tcycle (input/output delay 60% tcycle)
 ## giving 40% of CT  to the block
 set ivar(healers,default_constraint_value) 0.6
+set ivar(healers,default_ip_constraint_value) 0.6
+set ivar(healers,default_op_constraint_value) 0.4
 
 ##cotraint for protection
 ### if IOC value > 70% CT constraint it to 70%

@@ -483,15 +483,51 @@ proc ::healer::fix_unconstrained_ports { args } {
     #Start actual code
     unset -nocomplain cmd
     
-    #Setting default constraint value to 30% of clock cycle
-    set default_constraint_value 0.3
+#    #Setting default constraint value to 30% of clock cycle
+#    set default_constraint_value 0.3
+#    if { [info exists ivar(healers,default_constraint_value)] && $ivar(healers,default_constraint_value) ne ""} {
+#        echo "Setting default constraint value to $ivar(healers,default_constraint_value)"
+#        set default_constraint_value $ivar(healers,default_constraint_value)
+#    }
+#    if {$default_constraint_value > 1 || $default_constraint_value < 0} {
+#        echo "$ivar(healers,default_constraint_value) value out of range 0-1. Setting it to default value of 0.3"
+#        set default_constraint_value 0.3
+#    }    
+
+
     if { [info exists ivar(healers,default_constraint_value)] && $ivar(healers,default_constraint_value) ne ""} {
-        echo "Setting default constraint value to $ivar(healers,default_constraint_value)"
-        set default_constraint_value $ivar(healers,default_constraint_value)
+        if { ![info exists ivar(healers,default_ip_constraint_value)] } {
+            echo "Setting default input constraint value to $ivar(healers,default_constraint_value)"
+            set default_ip_constraint_value $ivar(healers,default_constraint_value)
+        }
+        if { ![info exists ivar(healers,default_op_constraint_value)] } {
+            echo "Setting default output constraint value to $ivar(healers,default_constraint_value)"
+            set default_op_constraint_value $ivar(healers,default_constraint_value)
+        }
+
+    }    
+
+    #Setting default constraint value to 30% of clock cycle
+    set default_ip_constraint_value 0.3
+    if { [info exists ivar(healers,default_ip_constraint_value)] && $ivar(healers,default_ip_constraint_value) ne ""} {
+        echo "Setting default input constraint value to $ivar(healers,default_ip_constraint_value)"
+        set default_ip_constraint_value $ivar(healers,default_ip_constraint_value)
     }
-    if {$default_constraint_value > 1 || $default_constraint_value < 0} {
-        echo "$ivar(healers,default_constraint_value) value out of range 0-1. Setting it to default value of 0.3"
-        set default_constraint_value 0.3
+    if {$default_ip_constraint_value > 1 || $default_ip_constraint_value < 0} {
+        echo "$ivar(healers,default_ip_constraint_value) value out of range 0-1. Setting it to default value of 0.3"
+        set default_ip_constraint_value 0.3
+    }    
+
+    
+    #Setting default constraint value to 30% of clock cycle
+    set default_op_constraint_value 0.3
+    if { [info exists ivar(healers,default_op_constraint_value)] && $ivar(healers,default_op_constraint_value) ne ""} {
+        echo "Setting default output constraint value to $ivar(healers,default_op_constraint_value)"
+        set default_op_constraint_value $ivar(healers,default_op_constraint_value)
+    }
+    if {$default_op_constraint_value > 1 || $default_op_constraint_value < 0} {
+        echo "$ivar(healers,default_op_constraint_value) value out of range 0-1. Setting it to default value of 0.3"
+        set default_op_constraint_value 0.3
     }    
 
     #Fetching the ports that user would like to exclude from running healer
@@ -561,7 +597,7 @@ proc ::healer::fix_unconstrained_ports { args } {
     set cmd ""
     foreach_in_collection port [get_ports $unconstrained_ports -filter "direction==out"] {
       	set port_name [get_attribute -quiet $port name]
-        set pins [get_pins -quiet -of_objects [all_fanin -to $port -startpoints_only -flat -only_cells]]
+        set pins [get_pins -quiet -of_objects [all_fanin -to $port -startpoints_only -flat -only_cells -quiet]]
         set flag 1
         set clocks_to_use ""
         foreach_in_collection pin $pins {
@@ -584,7 +620,7 @@ proc ::healer::fix_unconstrained_ports { args } {
         if {[sizeof_collection [get_clocks -quiet $clocks_to_use]]>0} {
             set clocks_to_use_list [lsort -unique [get_attribute -quiet $clocks_to_use name]]
             foreach clock_to_use $clocks_to_use_list {
-                set default_delay [expr [get_attribute -quiet [get_clocks -quiet $clock_to_use] period]*$default_constraint_value]
+                set default_delay [expr [get_attribute -quiet [get_clocks -quiet $clock_to_use] period]*$default_op_constraint_value]
                 echo "Setting default constraint of ($default_delay) for Output port ($port_name) with clock ($clock_to_use)"	
                 append cmd "if { \[sizeof_collection \[get_ports -quiet $port_name\]\] > 0 } {\n"
                 append cmd "    set_output_delay $default_delay -add_delay -clock $clock_to_use $port_name;\n"
@@ -612,7 +648,7 @@ proc ::healer::fix_unconstrained_ports { args } {
     }
     foreach_in_collection port [get_ports $unconstrained_ports -filter "direction==in"] {
       	set port_name [get_attribute -quiet $port name]
-        set pins [get_pins -quiet -of_objects [all_fanout -from $port_name -endpoints_only -flat -only_cells]]
+        set pins [get_pins -quiet -of_objects [all_fanout -from $port_name -endpoints_only -flat -only_cells -quiet]]
         set flag 1
         set clocks_to_use ""
         foreach_in_collection pin $pins {
@@ -635,7 +671,7 @@ proc ::healer::fix_unconstrained_ports { args } {
         if {[sizeof_collection [get_clocks -quiet $clocks_to_use]]>0} {
             set clocks_to_use_list [lsort -unique [get_attribute -quiet $clocks_to_use name]]
             foreach clock_to_use $clocks_to_use_list {
-                set default_delay [expr [get_attribute -quiet [get_clocks -quiet $clock_to_use] period]*$default_constraint_value]
+                set default_delay [expr [get_attribute -quiet [get_clocks -quiet $clock_to_use] period]*$default_ip_constraint_value]
                 echo "Setting default constraint of ($default_delay) for Input port ($port_name) with clock ($clock_to_use)"	
                 append cmd "if { \[sizeof_collection \[get_ports -quiet $port_name\]\] > 0 } {\n"
                 append cmd "    set_input_delay $default_delay -add_delay -clock $clock_to_use $port_name;\n"

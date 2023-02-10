@@ -15,7 +15,9 @@ proc ::healer::fix_impossible_io_constraints {args} {
     parse_proc_arguments -arg $args arg   
 
     global ivar
-    
+    set del [get_app_option_value -name time.delay_calculation_style]
+    set cap  [get_app_option_value -name time.high_fanout_net_pin_capacitance]
+    set thresh [get_app_option_value -name time.high_fanout_net_threshold]
     set_app_options -list {time.delay_calculation_style zero_interconnect}
     set_app_options -list {time.high_fanout_net_pin_capacitance 0pF}
     set_app_options -list {time.high_fanout_net_threshold 50}
@@ -115,7 +117,13 @@ proc ::healer::fix_impossible_io_constraints {args} {
         echo "Block (${block_name}) healer (${healer_name}) - RUNTIME: $runtime_converted"
 
     }
+
+    set_app_options -list "time.delay_calculation_style $del"
+    set_app_options -list "time.high_fanout_net_pin_capacitance $cap"
+    set_app_options -list "time.high_fanout_net_threshold $thresh"
+
     return $pass
+    
 }
 define_proc_attributes ::healer::fix_impossible_io_constraints \
     -info "fix impossible io constraints" \

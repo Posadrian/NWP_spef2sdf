@@ -28,8 +28,17 @@ if {![info exists ivar(healers,impossible_constraint_fix_value)]} {
     set ivar(healers,impossible_constraint_fix_value) 0.7
 }
 
-#set ivar(healers,exclude_ports) ""
-#Set deafult clock to use
-::healer::fix_unconstrained_ports
-::healer::fix_impossible_io_constraints
-#::healer::fix_bad_feedthru_constraints
+if {![info exists ivar(healers,exclude_ports)] } {
+    set ivar(healers,exclude_ports) ""
+}
+
+# Running in all max scenario
+set all_scen [get_scenarios -quiet]
+foreach_in_collection scenario [get_scenarios -filter "active==true && setup==true" -quiet] {
+    current_scenario [get_object_name $scenario]
+    ::healer::fix_unconstrained_ports
+    ::healer::fix_impossible_io_constraints
+    #::healer::fix_bad_feedthru_constraints
+
+}
+current_scenario [get_object_name $all_scen]

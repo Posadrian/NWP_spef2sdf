@@ -27,6 +27,7 @@ proc ::healer::fix_impossible_io_constraints {args} {
     #Set currents
     set block_name [get_attribute -quiet [current_block] name]
     set start_time [clock seconds]
+    set curr_scen [get_object_name [index_collection [get_scenarios -quiet] 0]]
     #populate fields for violations report
 
     set rptfields {Parent_block port_name}
@@ -98,7 +99,7 @@ proc ::healer::fix_impossible_io_constraints {args} {
         }
         
 	    set fcmd "format {$formatstr} [split $rptfields]"
-        set rptfile $ivar(rpt_dir)/${block_name}/${block_name}.${healer_name}.rpt 
+        set rptfile $ivar(rpt_dir)/${block_name}/${block_name}.${healer_name}.${curr_scen}.rpt 
         set FP [open $rptfile "w"]
 	    puts $FP "[eval $fcmd]"
         foreach errmsg $errmsgs {
@@ -107,10 +108,10 @@ proc ::healer::fix_impossible_io_constraints {args} {
 	}
 	close $FP
 
-        set out [open $ivar(rpt_dir)/${block_name}/${healer_name}.cmd "w"]
+        set out [open $ivar(rpt_dir)/${block_name}/${healer_name}.${curr_scen}.cmd "w"]
         puts $out "$cmd"
         close $out
-        puts "Generating output command file: $ivar(rpt_dir)/${block_name}/${healer_name}.cmd"
+        puts "Generating output command file: $ivar(rpt_dir)/${block_name}/${healer_name}.${curr_scen}.cmd"
 
         set runtime [expr $end_time - $start_time]
         set runtime_converted [iproc_convert_seconds $runtime]
@@ -263,7 +264,8 @@ proc ::healer::fix_bad_feedthru_constraints {args} {
     #Set currents
     set block_name [get_attribute -quiet [current_block] name]
     set start_time [clock seconds]   
-    
+    set curr_scen [get_object_name [index_collection [get_scenarios -quiet] 0]]
+
     #populate fields for violations report
     set rptfields {Parent_block port_name}
     set errmsgs [list]
@@ -439,19 +441,19 @@ proc ::healer::fix_bad_feedthru_constraints {args} {
         }
 
         set fcmd "format {$formatstr} [split $rptfields]"
-        set rptfile $ivar(rpt_dir)/${block_name}.${healer_name}.rpt
+        set rptfile $ivar(rpt_dir)/${block_name}.${healer_name}.${curr_scen}.rpt
         set FP [open $rptfile "w"]
-        puts $FP "#[eval $fcmd]
+        puts $FP "#[eval $fcmd]"
         foreach errmsg $errmsgs {
                 set fcmd "format {$formatstr} [lsearch -inline -all $errmsg *] "
                 puts $FP [eval $fcmd]
         }
         close $FP
 
-        set out [open $dir/${healer_name}.cmd "w"]
+        set out [open $dir/${healer_name}.${curr_scen}.cmd "w"]
         puts $out "$cmd"
         close $out
-        puts "Generating output command file: $dir/${healer_name}.cmd"
+        puts "Generating output command file: $dir/${healer_name}.${curr_scen}.cmd"
 
         set runtime [expr $end_time - $start_time]
         set runtime_converted [iproc_convert_seconds $runtime]
@@ -478,6 +480,7 @@ proc ::healer::fix_unconstrained_ports { args } {
     
     set pass 0
     set healer_name "fix_unconstrained_ports"
+    set curr_scen [get_object_name [index_collection [get_scenarios -quiet] 0]]
 
     set start_time [clock seconds]
 
@@ -733,16 +736,16 @@ proc ::healer::fix_unconstrained_ports { args } {
             file mkdir $dir
         }
 
-        set rpt [open $ivar(rpt_dir)/${block_name}/$healer_name.rpt "w"]
+        set rpt [open $ivar(rpt_dir)/${block_name}/$healer_name.${curr_scen}.rpt "w"]
         puts $rpt "Fixed unconstrained ports on the following ports\n$errmsgs"
         close $rpt
 
-        set out [open $ivar(rpt_dir)/${block_name}/$healer_name.cmd "w"]
+        set out [open $ivar(rpt_dir)/${block_name}/$healer_name.${curr_scen}.cmd "w"]
         puts $out "$cmd"
         close $out
         
         # Generate per-block based report
-        set report [open $ivar(rpt_dir)/${block_name}/$healer_name.summary.rpt "w"]
+        set report [open $ivar(rpt_dir)/${block_name}/$healer_name.${curr_scen}.summary.rpt "w"]
 
         set fixed_ports ""
         foreach en $errmsgs {
@@ -774,7 +777,7 @@ proc ::healer::fix_unconstrained_ports { args } {
         }
         close $report
    
-        echo "Generating output command file: $ivar(rpt_dir)/${block_name}/${healer_name}.cmd"
+        echo "Generating output command file: $ivar(rpt_dir)/${block_name}/${healer_name}.${curr_scen}.cmd"
         set runtime [expr $end_time - $start_time]
         set runtime_converted [iproc_convert_seconds $runtime]
         echo "Block (${block_name}) healer (${healer_name}) - RUNTIME: $runtime_converted"

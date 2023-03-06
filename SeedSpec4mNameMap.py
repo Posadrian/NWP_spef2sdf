@@ -41,7 +41,9 @@ out_all = 0.3
 
 
 #fmap = "C:\PYTHON\mapping.csv"
-fmap = "/nfs/site/disks/xpg_dmrhub_0122/git/spec2sdf_public/dmrhub/mapping.csv"
+#Zone15
+fmap = "/nfs/site/disks/xpg_dmrhub_0156/git/spec2sdf_public/dmrimh1/mapping.csv"
+#fmap = "/nfs/site/disks/xpg_dmrhub_0122/git/spec2sdf_public/dmrhub/mapping.csv"
 print(f"Mapping file {fmap}")
 smap = pd.read_csv(fmap)
 regex = smap['Regex']
@@ -55,7 +57,9 @@ clk_map = smap['ClkMap']
 
 
 #Clock CT is default
-fclk = "/nfs/site/disks/xpg_dmrhub_0122/git/spec2sdf_public/dmrhub/clk_map_coll.csv"
+#Zone15
+fclk = "/nfs/site/disks/xpg_dmrhub_0156/git/spec2sdf_public/dmrimh1/clk_map_coll.csv"
+#fclk = "/nfs/site/disks/xpg_dmrhub_0122/git/spec2sdf_public/dmrhub/clk_map_coll.csv"
 print(f"Clock file {fclk}")
 
 sclk = pd.read_csv(fclk)

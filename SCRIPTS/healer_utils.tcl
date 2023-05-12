@@ -27,7 +27,9 @@ proc ::healer::fix_impossible_io_constraints {args} {
     #Set currents
     set block_name [get_attribute -quiet [current_block] name]
     set start_time [clock seconds]
-    set curr_scen [get_object_name [index_collection [get_scenarios -quiet] 0]]
+    #PV 23WW19
+    #set curr_scen [get_object_name [index_collection [get_scenarios -quiet] 0]]
+    set curr_scen [get_object_name [current_scenario]]
     #populate fields for violations report
 
     set rptfields {Parent_block port_name}
@@ -264,7 +266,8 @@ proc ::healer::fix_bad_feedthru_constraints {args} {
     #Set currents
     set block_name [get_attribute -quiet [current_block] name]
     set start_time [clock seconds]   
-    set curr_scen [get_object_name [index_collection [get_scenarios -quiet] 0]]
+    #set curr_scen [get_object_name [index_collection [get_scenarios -quiet] 0]]
+    set curr_scen [get_object_name [current_scenario]]
 
     #populate fields for violations report
     set rptfields {Parent_block port_name}
@@ -480,7 +483,8 @@ proc ::healer::fix_unconstrained_ports { args } {
     
     set pass 0
     set healer_name "fix_unconstrained_ports"
-    set curr_scen [get_object_name [index_collection [get_scenarios -quiet] 0]]
+    #set curr_scen [get_object_name [index_collection [get_scenarios -quiet] 0]]
+    set curr_scen [get_object_name [current_scenario]]
 
     set start_time [clock seconds]
 

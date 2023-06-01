@@ -1,7 +1,7 @@
 
 #Set functional clocks
 if {![info exists ivar(healers,functional_clocks)] || $ivar(healers,functional_clocks) eq ""} {
-    set ivar(healers,functional_clocks) [get_object_name [get_clocks -filter "name!~*scan*&&name!~*VISA*&&name!~*/*&&name!~xx*&&name!~sbclk*_*&&name!~phy0*&&name!~*stf*&&name!~*dfx_*&&name!~*view*&&name!~clk*&&name!~m*&&name!~*npkclk "]]
+    set ivar(healers,functional_clocks) [get_object_name [get_clocks -filter "name!~*scan*&&name!~*VISA*&&name!~*/*&&name!~xx*&&name!~sbclk*_*&&name!~phy0*&&name!~*ctf*&&name!~*dfx_*&&name!~*view*&&name!~clk*&&name!~*npkclk "]]
 }
 ##set to enable apply on the fly (works only on same block)
 set ivar(healers,enable_healers) 1

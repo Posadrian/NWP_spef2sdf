@@ -10,19 +10,29 @@ if {[file exists /nfs/site/disks/xpg_dmrhub_0122/git/spec2sdf_public/SCRIPTS/hea
     source /nfs/site/disks/xpg_dmrhub_0122/git/spec2sdf_public/SCRIPTS/healer_utils.tcl
     source /nfs/site/disks/xpg_dmrhub_0122/git/spec2sdf_public/SCRIPTS/execute_healers_on_block.tcl
 
-    echo "HEALER SPEC: after applying healer"
-    report_ports -input_delay [get_ports -filter "direction==in"] -nosp
-    report_ports -output_delay [get_ports -filter "direction==out"] -nosp
+    set scen [current_scenario]
+    foreach_in_collection scenario [get_scenarios -filter "active==true && setup==true" -quiet] {
+        echo "HEALER SPEC: after applying healer in [get_object_name $scenario]"
+        report_ports -input_delay [get_ports -filter "direction==in"] -nosp
+        report_ports -output_delay [get_ports -filter "direction==out"] -nosp
+    }
+    current_scenario $scen
+
 
 } elseif {[file exists /nfs/site/disks/xpg_dmrhub_0156/git/spec2sdf_public/SCRIPTS/healer_utils.tcl]} {
 
     source /nfs/site/disks/xpg_dmrhub_0156/git/spec2sdf_public/SCRIPTS/healer_utils.tcl
     source /nfs/site/disks/xpg_dmrhub_0156/git/spec2sdf_public/SCRIPTS/execute_healers_on_block.tcl
 
-    echo "HEALER SPEC: after applying healer"
-    report_ports -input_delay [get_ports -filter "direction==in"] -nosp
-    report_ports -output_delay [get_ports -filter "direction==out"] -nosp
+    set scen [current_scenario]
+    foreach_in_collection scenario [get_scenarios -filter "active==true && setup==true" -quiet] {
+        echo "HEALER SPEC: after applying healer in [get_object_name $scenario]"
+        report_ports -input_delay [get_ports -filter "direction==in"] -nosp
+        report_ports -output_delay [get_ports -filter "direction==out"] -nosp
+    }
+    current_scenario $scen
 
+    
 } else {
     echo "HEALER SPEC: Healer Scripts could not be found"
 

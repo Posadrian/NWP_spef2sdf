@@ -5,12 +5,17 @@ proc write_io_rpt {} {
     suppress_message ATTR-3 
         
     set top [get_object_name [current_design ]]
+    set directory $ivar(rpt_dir)/${block_name}/
+    if {![file exists $directory]} {
+        file mkdir $directory
+    }    
+
     if {$::synopsys_program_name == "fc_shell"} {   
 #healerconapplied:miscp_sc.design
         regexp {.*:(\w+).design$} $top -> top     
         set current_report_uncon_value [get_app_option_value -name time.report_unconstrained_paths]    
         set_app_options -name time.report_unconstrained_paths -value true    
-        write_verilog -hierarchy top -shell_only $top.shell.v
+        write_verilog -hierarchy top -shell_only $directory/$top.shell.v
     }
     if {$::synopsys_program_name == "pt_shell"} {   
        set clkports [get_ports -filter "is_clock_network"] 
@@ -19,7 +24,9 @@ proc write_io_rpt {} {
         puts "current_shell $::synopsys_program_name"
     }
     set allports [get_ports]
-    set file_name "${top}_spec.csv"    
+    set file_name $ivar(rpt_dir)/${block_name}/${top}_spec.csv
+
+    #set file_name "${top}_spec.csv"    
     if { [catch {open "${top}_spec.csv" w} fh] } {    
         puts stderr "-E-Could not open file $file_name for writting"
         return -1  

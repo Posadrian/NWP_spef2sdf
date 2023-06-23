@@ -5,12 +5,18 @@ proc write_io_rpt {} {
     suppress_message ATTR-3 
         
     set top [get_object_name [current_design ]]
-    set directory $ivar(rpt_dir)/${block_name}/
+    if {![info exists ivar(rpt_dir)]} {
+        set directory [pwd]
+
+    } else {
+        set directory $ivar(rpt_dir)/
+    }
+    
     if {![file exists $directory]} {
         file mkdir $directory
     }    
 
-    if {$::synopsys_program_name == "fc_shell"} {   
+if {$::synopsys_program_name == "fc_shell"} {   
 #healerconapplied:miscp_sc.design
         regexp {.*:(\w+).design$} $top -> top     
         set current_report_uncon_value [get_app_option_value -name time.report_unconstrained_paths]    
@@ -23,8 +29,8 @@ proc write_io_rpt {} {
     } else {
         puts "current_shell $::synopsys_program_name"
     }
-    set allports [get_ports]
-    set file_name $ivar(rpt_dir)/${block_name}/${top}_spec.csv
+set allports [get_ports]
+set file_name ${directory}/${top}_spec.csv
 
     #set file_name "${top}_spec.csv"    
     if { [catch {open "${top}_spec.csv" w} fh] } {    

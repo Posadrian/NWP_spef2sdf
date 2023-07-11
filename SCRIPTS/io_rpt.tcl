@@ -50,7 +50,7 @@ proc write_io_rpt {} {
             if {[get_attr $port is_clock_network -qui]} {
             }
         }
-        if {[get_attr $port is_clock_pin -qui] == "true"} {
+        if {[get_attr $port is_clock_used_as_clock -qui] == "true"} {
             set type "clock"
             puts "clock port [get_object_name $port]"
         } else {
@@ -69,9 +69,11 @@ proc write_io_rpt {} {
         set slack -9999 
         if {$dir == "in"} {
             #if input ports, get timing path of feedthrough  
-            set path [get_timing_path -from $port -slack_less inf]
+            #set path [get_timing_path -from $port -slack_less inf]
+            set path [get_timing_path -from $port]
         } else {
-            set path [get_timing_path -to $port -slack_less inf]
+            #set path [get_timing_path -to $port -slack_less inf]
+            set path [get_timing_path -to $port]
         }
         if {[sizeof_collection $path]} {
             #if there is timing path 

@@ -101,6 +101,8 @@ proc write_io_rpt {} {
                 set clkinverted [get_attr $path startpoint_clock_is_inverted]
                 if {[get_attr $stpt object_class] == "port"} {
                     set feedthruport [get_object_name $stpt]
+                } elseif {[string match {g1[m|i]ti*} [get_attr [get_cell -of $stpt] ref_name]] } {
+                    set clk default_clk 
                 } else {
                     set feedthruport NA 
                     set startpoint_clock_latency [get_attr $path startpoint_clock_latency]
@@ -128,7 +130,7 @@ proc write_io_rpt {} {
                   set clksrc $clk
             }
         }
-        puts $fh "$top,$portname,$type,$dir,$slack,$total_delay,$clk,$clkedge,$clksrc,$feedthruport"
+        puts $fh "$top,$portname,$type,$dir,$slack,$total_delay,$clk,$clkedge,$clksrc,$feedthruport,,,"
     }
     close $fh
 #recover changed value

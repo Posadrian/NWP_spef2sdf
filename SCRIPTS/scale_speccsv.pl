@@ -67,8 +67,8 @@ my $scenario;
 my $new_file = $csv_file;
 
 # scale input delays to 40% CT; output delays to 60% CT
-my $sf_in   = 0.4;
-my $sf_out  = 0.6;
+my $sf_in   = 0.45;
+my $sf_out  = 0.45;
 my $roundto = 25;
 
 $scenario = $clk_params_file;
@@ -153,8 +153,8 @@ if ($debug) {
 ## Clock                 DataVrfDelay    DataSpecDelay     Dir      Comment
 ## ==========================================================================================
 ## default_clk           V               V                 all      no change
-## regular,CT<3ns        V>0.3CT  ?      0.4*CT : 0.3*CT   in
-## regular,CT<3ns        V>0.3CT  ?      0.6*CT : 0.3*CT   out
+## regular,CT<3ns        V>0.3CT  ?      0.45*CT : 0.3*CT   in
+## regular,CT<3ns        V>0.3CT  ?      0.45*CT : 0.3*CT   out
 ## regular,CT>3ns        V>0.1CT  ?      0.2*CT : 0.1*CT   in
 ## regular,CT>3ns        V>0.1CT  ?      0.2*CT : 0.1*CT   out
 #
@@ -173,6 +173,7 @@ open (LOG, ">$log_file") or die "Could not open file: $log_file\n" ;
 my @hdr;
 my @vals;
 my %hdr_ix;
+my %clk_port;
 my @newlines;
 # if some bits of bus are on default clock, map to clock on other bits. Use 30% CT for delay (later change to median spec)
 my %bus_default_clk; 
@@ -198,6 +199,7 @@ while (<IN>) {
        print LOG "\n";
        # Default scaling factor is 0.4 for in, and 0.6 for out ports
        my $port  = $vals[$hdr_ix{Port}];
+       my $clkport = $vals[$hdr_ix{RefClockPin}];
        my $bus   = $port;
           $bus =~ s/\[.*//;
        my $dir   = $vals[$hdr_ix{Dir}];
@@ -211,8 +213,11 @@ while (<IN>) {
        my $newline = $line;
        my $tag = "$clk,$dir";
        print LOG "CLK: $clk is_ft: $is_ft\n";
-       if( $clk ne "default_clk" and $is_ft==0) {
+       if( $clk ne "default_clk" and $clk ne "" and $clkport ne "" and $clkport ne "NA" and $is_ft==0) {
           print LOG "Main loop - CLK: $clk, is_ft: $is_ft\n";
+	  if( not exists $clk_port{$clk} ) {
+            $clk_port{$clk} = $clkport;
+          }
           # if cfg override provided, use this sf
           if( exists $clk_sf{$tag} ) {
 	    $sf = $clk_sf{$tag};
@@ -261,14 +266,16 @@ foreach my $line (@newlines) {
    my $newline = $line;
    @vals     = split(',', $line);
    my $port  = $vals[$hdr_ix{Port}];
+   my $clkport  = $vals[$hdr_ix{RefClockPin}];
    my $bus   = $port;
    $bus =~ s/\[.*//;
    my $clk   = $vals[$hdr_ix{RefClock}];
    my $dly   = $vals[$hdr_ix{"Delay(ps)"}];
-   if( $clk eq "default_clk" or $clk eq "") {
+   if( $clk eq "default_clk" or $clk eq "" or $clkport eq "" or $clkport eq "NA") {
       my $fix_default_clk = 0;
       foreach my $c (sort keys %{$bus_default_clk{$bus}}) {
          $vals[$hdr_ix{RefClock}] = $c;
+         $vals[$hdr_ix{RefClockPin}] = $clk_port{$c};
          $vals[$hdr_ix{"Delay(ps)"}] = $bus_default_clk{$bus}{$c};
          $newline = join(",", @vals);
          print OUT "$newline,default_clk_fix\n";

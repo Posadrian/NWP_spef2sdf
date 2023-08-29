@@ -1,7 +1,7 @@
 
 #Set functional clocks
 if {![info exists ivar(healers,functional_clocks)] || $ivar(healers,functional_clocks) eq ""} {
-    set ivar(healers,functional_clocks) [get_object_name [get_clocks -filter "name!~*scan*&&name!~*VISA*&&name!~*/*&&name!~xx*&&name!~sbclk*_*&&name!~phy0*&&name!~*ctf*&&name!~*dfx_*&&name!~*view*&&name!~clk*&&name!~*npkclk "]]
+    set ivar(healers,functional_clocks) [get_object_name [get_clocks -filter "name!~*scan*&&name!~*VISA*&&name!~*/*&&name!~xx*&&name!~sbclk*_*&&name!~phy0*&&name!~*ctfclk_*&&name!~*dfx_*&&name!~*view*&&name!~clk*&&name!~*npkclk "]]
 }
 ##set to enable apply on the fly (works only on same block)
 set ivar(healers,enable_healers) 1
@@ -10,13 +10,13 @@ set ivar(healers,apply_healers) 1
 ##cotraint 60% of tcycle (input/output delay 60% tcycle)
 ## giving 40% of CT  to the block
 if {![info exists ivar(healers,default_constraint_value)]} {
-    set ivar(healers,default_constraint_value) 0.6
+    set ivar(healers,default_constraint_value) 0.45
 }
 if {![ info exists ivar(healers,default_ip_constraint_value)]} {
-    set ivar(healers,default_ip_constraint_value) 0.6
+    set ivar(healers,default_ip_constraint_value) 0.45
 }
 if {! [info exists ivar(healers,default_op_constraint_value)]} {
-    set ivar(healers,default_op_constraint_value) 0.4
+    set ivar(healers,default_op_constraint_value) 0.45
 }
 
 ##cotraint for protection

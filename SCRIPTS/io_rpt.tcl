@@ -70,10 +70,10 @@ proc write_io_rpt {} {
         if {$dir == "in"} {
             #if input ports, get timing path of feedthrough  
             #set path [get_timing_path -from $port -slack_less inf]
-            set path [get_timing_path -from $port]
+            set path [get_timing_path -from $port -to [get_clocks * -filter "full_name !~ fscan*" -quiet]]
         } else {
             #set path [get_timing_path -to $port -slack_less inf]
-            set path [get_timing_path -to $port]
+            set path [get_timing_path -to $port -from  [get_clocks * -filter "full_name !~ fscan*" -quiet]]
         }
         if {[sizeof_collection $path]} {
             #if there is timing path 

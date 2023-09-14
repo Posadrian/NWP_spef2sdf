@@ -34,9 +34,9 @@ if {![info exists ivar(healers,exclude_ports)] } {
 
 # Running in all max scenario
 set scen [current_scenario]
-foreach_in_collection scenario [get_scenarios -filter "active==true && setup==true" -quiet] {
-    echo "[get_object_name $scenario]"
-    current_scenario [get_object_name $scenario]
+foreach_in_collection scenario1 [get_scenarios -filter "active==true && setup==true" -quiet] {
+    echo "[get_object_name $scenario1]"
+    current_scenario [get_object_name $scenario1]
     ::healer::fix_unconstrained_ports
     ::healer::fix_impossible_io_constraints
     #::healer::fix_bad_feedthru_constraints

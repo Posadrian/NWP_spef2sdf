@@ -201,13 +201,14 @@ set scenario [current_scenario]
             }
 
             set ref_diff ""
+            #echo "[get_object_name $port] $related_clock"
             if {$direction eq "out"} {
-#            	set timing_path [get_timing_paths -through $port -to [get_clocks $related_clock]]
-            	set timing_path [get_timing_paths -through $port -to  $related_clock]
+            	set timing_path [get_timing_paths -through $port -to [get_clocks $related_clock]]
+            	#set timing_path [get_timing_paths -through $port -to  $related_clock]
 
             } else {
-            #	set timing_path [get_timing_paths -from [get_clocks $related_clock] -through $port]
-            	set timing_path [get_timing_paths -from $related_clock -through $port]
+            	set timing_path [get_timing_paths -from [get_clocks $related_clock] -through $port]
+            	#set timing_path [get_timing_paths -from $related_clock -through $port]
             }
             if {[sizeof_collection $timing_path] == 0 || [get_attribute $timing_path slack] == INFINITY} {
             	continue

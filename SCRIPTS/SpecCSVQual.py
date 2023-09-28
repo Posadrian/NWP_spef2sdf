@@ -1,0 +1,126 @@
+#!/usr/bin/env python
+# coding: utf-8
+#!/usr/intel/bin/python3.6.3a
+import UsrIntel.R1
+import csv
+import sys
+import pandas as pd
+import argparse
+
+def check_csv_quality(csv_file):
+    # Read CSV with the first line as header
+    df = pd.read_csv(csv_file)
+
+    if df.empty:
+        print("The provided CSV file is empty.")
+        return
+
+    required_columns = ['Port', 'RefClock', 'Status', 'FeedthruPort']
+    if not all(column in df.columns for column in required_columns):
+        missing_cols = [col for col in required_columns if col not in df.columns]
+        print(f"The CSV file doesn't have the necessary columns {', '.join(missing_cols)}.")
+        return
+
+    with open("SpecCSV_Qual.log", "w") as log_file1:
+        # Check for duplicates based on "Port" and "RefClock"
+        duplicates = df[df.duplicated(subset=['Port', 'RefClock'], keep=False)]
+
+        # Filter out rows where FT is empty or NA
+
+        filtered_df = df[(df['FeedthruPort'].fillna('').str.strip() != '') & (df['FeedthruPort'].fillna('').str.strip() != 'NA')]
+        duplicates1 = filtered_df[filtered_df.duplicated(subset=['Port', 'FeedthruPort'], keep=False)]
+
+        # If duplicates exist, write them to a log file
+        if not duplicates.empty:
+            with open("duplicate_entries.log", "w") as log_file:
+                log_file1.write("\n### DUPLICATED CLOCKED ROWS###\n")
+                for index, row in duplicates.iterrows():
+                    log_file.write(f"[ERROR]: {row['Port']} and {row['RefClock']} have duplicate entry\n")
+                    log_file.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file1.write(f"[ERROR]: {row['Port']} and {row['RefClock']} have duplicate entry\n")
+                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
+                log_file.write("\n")
+                log_file1.write("\n")
+        if not duplicates1.empty:
+            with open("duplicate_entries.log", "a") as log_file:
+                log_file1.write("\n### DUPLICATED FT ROWS###\n")
+                for index, row in duplicates1.iterrows():
+                    log_file.write(f"[ERROR]: {row['Port']} and {row['FeedthruPort']} have duplicate entry\n")
+                    log_file.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file1.write(f"[ERROR]: {row['Port']} and {row['FeedthruPort']} have duplicate entry\n")
+                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
+                log_file.write("\n")
+                log_file1.write("\n")
+
+
+        invalid_status = df[~df['Status'].fillna('').isin(['DE_REQ', 'STO_UPD', ''])]
+        if not invalid_status.empty:
+            with open("invalid_status_entries.log", "w") as log_file:
+                log_file1.write("\n###INVALID STATUS ###\n")
+                for index, row in invalid_status.iterrows():
+                    log_file.write(f"[WARNING]: Row {index + 1} has invalid status {row['Status']}\n")
+                    log_file.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file1.write(f"[WARNING]: Row {index + 1} has invalid status {row['Status']}\n")
+                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
+                log_file.write("\n")
+                log_file1.write("\n")
+        # Check if clock column is empty and FT is not empty or NaN
+        invalid_clock_ft = df[df['RefClock'].fillna('').str.strip() == '']
+        invalid_clock_ft = invalid_clock_ft[invalid_clock_ft['FeedthruPort'].fillna('').str.strip().isin(['', 'NA'])]
+        #invalid_clock_ft = invalid_clock_ft[invalid_clock_ft['FeedthruPort'].fillna('').str.strip() == 'NA']
+
+        if not invalid_clock_ft.empty:
+            with open("invalid_entries.log", "w") as log_file:
+                log_file1.write("\n###INVALID ENTRIES - Each Entry should be either clocked or FT###\n")
+                for index, row in invalid_clock_ft.iterrows():
+                    log_file.write(f"[ERROR]: Row {index + 1} has empty clock and also empty FT value: {row['FeedthruPort']}\n")
+                    log_file.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file1.write(f"[ERROR]: Row {index + 1} has empty clock and also empty FT value: {row['FeedthruPort']}\n")
+                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
+                log_file.write("\n")
+                log_file1.write("\n")
+        # List of columns to be excluded from the empty check
+        excluded_columns = ['Status', 'Comment', 'RefClock', 'FeedthruPort', 'Update', 'Slack', 'RefClockPin', 'PortType']
+        # List of columns to check for emptiness
+        check_columns = [col for col in df.columns if col not in excluded_columns]
+
+        empty_fields_rows = pd.DataFrame()
+
+        # Iterate over the columns and filter rows with empty values
+        for col in check_columns:
+            #empty_in_col = df[df[col].fillna('').str.strip() == '']
+            empty_in_col = df[df[col].fillna('').apply(lambda x: str(x).strip()) == '']
+
+            if not empty_in_col.empty:
+                empty_fields_rows = pd.concat([empty_fields_rows, empty_in_col])
+
+            
+        if not empty_fields_rows.empty:
+            # Remove duplicate rows, since a row might have empty values in multiple columns
+            empty_fields_rows = empty_fields_rows.drop_duplicates()
+            with open("invalid_entries.log", "a") as log_file:
+                log_file1.write(f"\n###INVALID ENTRIES - Empty Required fields###\n### These columns are not checked {excluded_columns} ###\n")
+                for index, row in empty_fields_rows.iterrows():
+                    log_file.write(f"[ERROR]: Row {index + 1} has empty fields excluding the excluded columns.\n")
+                    log_file.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file1.write(f"[ERROR]: Row {index + 1} has empty fields excluding the excluded columns.\n")
+                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
+                log_file.write("\n")
+
+
+        clk1_count = df[df['RefClock'] == 'default_clk'].shape[0]
+        log_file1.write(f"\n##############################################################\nChecked CSV file.\n[INFO]: {duplicates.shape[0]} duplicate rows  \n[INFO]: {duplicates1.shape[0]} duplicate FT rows  \n[INFO]: {invalid_status.shape[0]} rows with invalid status \n[INFO]: {invalid_clock_ft.shape[0]} invalid entries with no clock or FT\n[INFO]: {empty_fields_rows.shape[0]} invalid entries with empty fields\n[INFO]: {clk1_count} rows have default_clk spec")
+
+    print(f"Checked CSV file.\n{duplicates.shape[0]} duplicate clocked rows  \n{duplicates1.shape[0]} duplicate FT rows  \n{invalid_status.shape[0]} rows with invalid status \n{invalid_clock_ft.shape[0]} invalid entries with no clock or FT\n{empty_fields_rows.shape[0]} invalid entries with empty fields\n{clk1_count} entries with default_clk")
+
+
+
+    #print(f"Checked CSV file. Found {duplicates.shape[0]} duplicate rows based on name and RefClock.")
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Check quality of a CSV file.")
+    parser.add_argument("csv_file", help="Path to the CSV file to be checked.")
+    args = parser.parse_args()
+
+    check_csv_quality(args.csv_file)
+

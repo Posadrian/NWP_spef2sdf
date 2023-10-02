@@ -72,6 +72,7 @@ def check_csv_quality(csv_file):
         if not invalid_clock_ft.empty:
             with open("invalid_entries.log", "w") as log_file:
                 log_file1.write("\n###INVALID ENTRIES - Each Entry should be either clocked or FT###\n")
+                log_file.write("\n###INVALID ENTRIES - Each Entry should be either clocked or FT###\n")
                 for index, row in invalid_clock_ft.iterrows():
                     log_file.write(f"[ERROR]: Row {index + 1} has empty clock and also empty FT value: {row['FeedthruPort']}\n")
                     log_file.write(f"Row {index + 1}: {row.tolist()}\n")
@@ -79,6 +80,28 @@ def check_csv_quality(csv_file):
                     log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
                 log_file.write("\n")
                 log_file1.write("\n")
+
+        legal_values_dict = {
+            'Dir':  ['in', 'out'],
+            'PortType': ['data', 'clock'],
+            }
+
+        for col, legal_values in legal_values_dict.items():
+            illegal_entries = df[~df[col].fillna('').isin(legal_values)]
+            if not illegal_entries.empty:
+                with open("invalid_entries.log", "a") as log_file:
+                    log_file1.write(f"\n###INVALID ENTRIES - Invalid entries for various field###\n### Allowed entries {legal_values_dict} ###\n\n")
+                    log_file.write(f"\n###INVALID ENTRIES - Invalid entries for various field###\n### Allowed entries {legal_values_dict} ###\n\n")
+                    for index, row in illegal_entries.iterrows():
+                        log_file.write(f"[ERROR]: Row {index + 1} has Illegal value for column {col} : {row[col]}\n")
+                        log_file.write(f"Row {index + 1}: {row.tolist()}\n")
+                        log_file1.write(f"[ERROR]: Row {index + 1} has Illegal value for column {col} : {row[col]} \n")
+                        log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file.write("\n")
+                    log_file1.write("\n")
+
+
+
         # List of columns to be excluded from the empty check
         excluded_columns = ['Status', 'Comment', 'RefClock', 'FeedthruPort', 'Update', 'Slack', 'RefClockPin', 'PortType']
         # List of columns to check for emptiness
@@ -100,12 +123,14 @@ def check_csv_quality(csv_file):
             empty_fields_rows = empty_fields_rows.drop_duplicates()
             with open("invalid_entries.log", "a") as log_file:
                 log_file1.write(f"\n###INVALID ENTRIES - Empty Required fields###\n### These columns are not checked {excluded_columns} ###\n")
+                log_file.write(f"\n###INVALID ENTRIES - Empty Required fields###\n### These columns are not checked {excluded_columns} ###\n")
                 for index, row in empty_fields_rows.iterrows():
                     log_file.write(f"[ERROR]: Row {index + 1} has empty fields excluding the excluded columns.\n")
                     log_file.write(f"Row {index + 1}: {row.tolist()}\n")
                     log_file1.write(f"[ERROR]: Row {index + 1} has empty fields excluding the excluded columns.\n")
                     log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
                 log_file.write("\n")
+                log_file1.write("\n")
 
 
         clk1_count = df[df['RefClock'] == 'default_clk'].shape[0]

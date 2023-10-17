@@ -27,7 +27,7 @@ def check_csv_quality(csv_file):
 
         # Filter out rows where FT is empty or NA
 
-        filtered_df = df[(df['FeedthruPort'].fillna('').str.strip() != '') & (df['FeedthruPort'].fillna('').str.strip() != 'NA')]
+        filtered_df = df[(df['FeedthruPort'].astype(str).fillna('').str.strip() != '') & (df['FeedthruPort'].astype(str).fillna('').str.strip() != 'NA')]
         duplicates1 = filtered_df[filtered_df.duplicated(subset=['Port', 'FeedthruPort'], keep=False)]
 
         # If duplicates exist, write them to a log file
@@ -65,8 +65,9 @@ def check_csv_quality(csv_file):
                 log_file.write("\n")
                 log_file1.write("\n")
         # Check if clock column is empty and FT is not empty or NaN
-        invalid_clock_ft = df[df['RefClock'].fillna('').str.strip() == '']
-        invalid_clock_ft = invalid_clock_ft[invalid_clock_ft['FeedthruPort'].fillna('').str.strip().isin(['', 'NA'])]
+        invalid_clock_ft = df[df['RefClock'].astype(str).fillna('').str.strip() == '']
+        print
+        invalid_clock_ft = invalid_clock_ft[invalid_clock_ft['FeedthruPort'].astype(str).fillna('').str.strip().isin(['', 'NA'])]
         #invalid_clock_ft = invalid_clock_ft[invalid_clock_ft['FeedthruPort'].fillna('').str.strip() == 'NA']
 
         if not invalid_clock_ft.empty:

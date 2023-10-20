@@ -129,7 +129,7 @@ if(-e $cfg_file) {
     if(!/^#/) {
       my $line = $_;
       chomp $line;
-      @vals = split(',', $line);
+      @vals = split(',', $line, -1);
       my $clk = $vals[0];
       my $dir = $vals[1];
       my $sf  = $vals[2];
@@ -184,7 +184,7 @@ while (<IN>) {
     # if header, find field indices
     if(/^Module/) {
        print OUT "$line\n";
-       @hdr = split(',', $line);
+       @hdr = split(',', $line, -1);
        for( my $i=0; $i<@hdr; $i++) {
             $hdr_ix{$hdr[$i]} = $i;
             print LOG "HDR $i: $hdr[$i] ";
@@ -192,7 +192,9 @@ while (<IN>) {
        print LOG "\n";
     } else {
        print LOG "Line: $line\n";
-       @vals  = split(',', $line);
+       @vals  = split(',', $line, -1);
+       #@vals = map { $_ eq '' ? 'NAL' : $_ } @vals;
+
        for( my $i=0; $i<@vals; $i++) {
             print LOG "VALS $i: $vals[$i] ";
        }
@@ -264,7 +266,7 @@ if ($debug) {
 my @vals;
 foreach my $line (@newlines) {
    my $newline = $line;
-   @vals     = split(',', $line);
+   @vals     = split(',', $line, -1);
    my $port  = $vals[$hdr_ix{Port}];
    my $clkport  = $vals[$hdr_ix{RefClockPin}];
    my $bus   = $port;
@@ -278,7 +280,7 @@ foreach my $line (@newlines) {
          $vals[$hdr_ix{RefClockPin}] = $clk_port{$c};
          $vals[$hdr_ix{"Delay(ps)"}] = $bus_default_clk{$bus}{$c};
          $newline = join(",", @vals);
-         print OUT "$newline,default_clk_fix\n";
+         print OUT "${newline}default_clk_fix\n";
 	 $fix_default_clk = 1;
       }
       if (!$fix_default_clk) {

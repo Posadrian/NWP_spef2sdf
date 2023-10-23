@@ -209,7 +209,10 @@ while (<IN>) {
        my $dly   = $vals[$hdr_ix{"Delay(ps)"}];
        my $clk   = $vals[$hdr_ix{RefClock}];
        my $ct    = $clk_ct{$clk};
-       my $is_ft = $vals[$hdr_ix{FeedthruPort}] eq "NA" ? 0 : 1 ;
+       my $is_ft = 0 ;
+       if ( $vals[$hdr_ix{FeedthruPort}] ne "NA" and $vals[$hdr_ix{FeedthruPort}] != "") {
+           $is_ft = 1;
+       }
        ## New Spec Delay calculated based on truth table; do nothing for default_clk
        my $new_dly = $dly;
        my $newline = $line;

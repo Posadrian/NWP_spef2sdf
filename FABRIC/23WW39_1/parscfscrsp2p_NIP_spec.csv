@@ -1,0 +1,16 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+parscfscrsp2p,*_nip_add_out_ak_NIP__*,in,50,uclk_io,r,NA
+parscfscrsp2p,*_nip_add_out_akc_NIP__*,in,70,uclk_io,r,NA
+parscfscrsp2p,*_nip_add_out_ak_NIP__*,out,90,uclk_io,r,NA
+parscfscrsp2p,*_nip_add_out_akc_NIP__*,out,110,uclk_io,r,NA
+parscfscrsp2p,*nip_rpt_p2p_uio*_c*r*_uio*_nip4_2_nip_add_out_NIP__Globals_Transmitter_nip_global[*],in,160,uclk_io,r,NA
+parscfscrsp2p,*nip_rpt_p2p_uio*_c*r*_uio*_nip4_2_nip_add_out_ak_NIP__Add__Payload_Transmitter_credit_valid[*],out,90,uclk_io,r,NA
+parscfscrsp2p,*ak_drop_*_*Drop__Payload_Transmitter*,out,90,uclk_io,r,NA
+parscfscrsp2p,*bl_NIP*credit_valid*,out,165,uclk_io,r,NA
+parscfscrsp2p,*bl_NIP*early_valid*,in,125,uclk_io,r,NA
+parscfscrsp2p,*bl_NIP*is_valid*,in,160,uclk_io,r,NA
+parscfscrsp2p,*bl_NIP*dst_id*,in,125,uclk_io,r,NA
+parscfscrsp2p,*bl_NIP*Add__Payload_Transmitter_header[*],in,125,uclk_io,r,NA
+parscfscrsp2p,bl_drop_*_NIP__Drop__Payload_Transmitter_header[*],out,165,uclk_io,r,NA
+parscfscrsp2p,*_bl_drop_*_NIP__Data_Transmitter_body*,out,165,uclk_io,r,NA
+parscfscrsp2p,*nip_add_out_bl_NIP__Data_Transmitter_body*,in,125,uclk_io,r,NA

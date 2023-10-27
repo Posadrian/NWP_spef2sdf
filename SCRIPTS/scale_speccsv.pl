@@ -179,12 +179,13 @@ my @newlines;
 my %bus_default_clk; 
 
 while (<IN>) {
+    s/\r//g;  # Remove the ^M character
     my $line = $_;
     chomp $line;
     # if header, find field indices
     if(/^Module/) {
        print OUT "$line\n";
-       @hdr = split(',', $line, -1);
+       @hdr = split(',', $line);
        for( my $i=0; $i<@hdr; $i++) {
             $hdr_ix{$hdr[$i]} = $i;
             print LOG "HDR $i: $hdr[$i] ";
@@ -209,15 +210,22 @@ while (<IN>) {
        my $dly   = $vals[$hdr_ix{"Delay(ps)"}];
        my $clk   = $vals[$hdr_ix{RefClock}];
        my $ct    = $clk_ct{$clk};
-       my $is_ft = 0 ;
-       if ( $vals[$hdr_ix{FeedthruPort}] ne "NA" and $vals[$hdr_ix{FeedthruPort}] != "") {
-           $is_ft = 1;
-       }
+       my $is_ft = ($vals[$hdr_ix{FeedthruPort}] eq "NA") || ($vals[$hdr_ix{FeedthruPort}] eq "")  ? 0 : 1 ;
+       my $frz_spec  = ($vals[$hdr_ix{Status}] eq "STO_UPD") || ($vals[$hdr_ix{Status}] eq "DE_REQ")  ? 1 : 0 ;
+       #my $is_ft = 0 ;
+       #if ( $vals[$hdr_ix{FeedthruPort}] ne "NA" and $vals[$hdr_ix{FeedthruPort}] != "") {
+       #    $is_ft = 1;
+       #}
        ## New Spec Delay calculated based on truth table; do nothing for default_clk
        my $new_dly = $dly;
        my $newline = $line;
        my $tag = "$clk,$dir";
        print LOG "CLK: $clk is_ft: $is_ft\n";
+       if ($frz_spec) {
+           push(@newlines, $newline);
+           print LOG "STATUS: $vals[$hdr_ix{Status}] skipping scaling process\n";
+           next;
+       }
        if( $clk ne "default_clk" and $clk ne "" and $clkport ne "" and $clkport ne "NA" and $is_ft==0) {
           print LOG "Main loop - CLK: $clk, is_ft: $is_ft\n";
 	  if( not exists $clk_port{$clk} ) {
@@ -243,6 +251,7 @@ while (<IN>) {
        # Round up new delay to nearest multiple of 25?
        $new_dly  = int( ceil($new_dly/$roundto))*$roundto ; 
        $vals[$hdr_ix{"Delay(ps)"}] = $new_dly;
+       #print "TEST: $vals[$hdr_ix{Comment}] $hdr_ix{RefClock} $hdr_ix{Comment}\n";
        $newline = join(",", @vals);
        my $diff  = $new_dly - $dly;
        print LOG "Old Delay: $dly, New Delay: $new_dly, CT: $ct, sf: $sf, Diff: $diff\n"; 
@@ -276,14 +285,16 @@ foreach my $line (@newlines) {
    $bus =~ s/\[.*//;
    my $clk   = $vals[$hdr_ix{RefClock}];
    my $dly   = $vals[$hdr_ix{"Delay(ps)"}];
-   if( $clk eq "default_clk" or $clk eq "" or $clkport eq "" or $clkport eq "NA") {
+   my $is_ft = ($vals[$hdr_ix{FeedthruPort}] eq "NA") || ($vals[$hdr_ix{FeedthruPort}] eq "")  ? 0 : 1 ;
+   if( !$is_ft && ($clk eq "default_clk" or $clk eq "" or $clkport eq "" or $clkport eq "NA")) {
       my $fix_default_clk = 0;
       foreach my $c (sort keys %{$bus_default_clk{$bus}}) {
          $vals[$hdr_ix{RefClock}] = $c;
          $vals[$hdr_ix{RefClockPin}] = $clk_port{$c};
          $vals[$hdr_ix{"Delay(ps)"}] = $bus_default_clk{$bus}{$c};
+         $vals[$hdr_ix{Comment}] = "default_clk_fix";
          $newline = join(",", @vals);
-         print OUT "${newline}default_clk_fix\n";
+         print OUT "$newline\n";
 	 $fix_default_clk = 1;
       }
       if (!$fix_default_clk) {

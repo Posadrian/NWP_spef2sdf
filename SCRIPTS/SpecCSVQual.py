@@ -21,6 +21,7 @@ def check_csv_quality(csv_file):
         print(f"The CSV file doesn't have the necessary columns {', '.join(missing_cols)}.")
         return
 
+
     with open("SpecCSV_Qual.log", "w") as log_file1:
         # Check for duplicates based on "Port" and "RefClock"
         duplicates = df[df.duplicated(subset=['Port', 'RefClock'], keep=False)]
@@ -135,10 +136,23 @@ def check_csv_quality(csv_file):
                 log_file1.write("\n")
 
 
-        clk1_count = df[df['RefClock'] == 'default_clk'].shape[0]
-        log_file1.write(f"\n##############################################################\nChecked CSV file.\n[INFO]: {duplicates.shape[0]} duplicate rows  \n[INFO]: {duplicates1.shape[0]} duplicate FT rows  \n[INFO]: {invalid_status.shape[0]} rows with invalid status \n[INFO]: {invalid_clock_ft.shape[0]} invalid entries with no clock or FT\n[INFO]: {empty_fields_rows.shape[0]} invalid entries with empty fields\n[INFO]: {clk1_count} rows have default_clk spec")
+        clk1_count = df[df['RefClock'].astype(str) == 'default_clk'].shape[0]
+        clk2_count = df[df['RefClock'].astype(str) == 'fscanclk_shift_pulsegen'].shape[0]
+        DE_count = df[df['Status'].astype(str) == 'DE_REQ'].shape[0]
+        STO_count = df[df['Status'].astype(str) == 'STO_UPD'].shape[0]
+        #log_file1.write(f"\n##############################################################\nChecked CSV file {csv_file}\n[ERROR_SUMMARY]  : {duplicates.shape[0]} duplicate rows  \n[ERROR_SUMMARY]  : {duplicates1.shape[0]} duplicate FT rows  \n[WARNING_SUMMARY]: {invalid_status.shape[0]} rows with invalid status \n[ERROR_SUMMARY]  : {invalid_clock_ft.shape[0]} invalid entries with no clock or FT\n[ERROR_SUMMARY]  : {empty_fields_rows.shape[0]} invalid entries with empty fields\n[INFO_SUMMARY]   : {clk1_count} rows have default_clk spec\n[INFO_SUMMARY]   : {clk2_count} rows have fscanclk_shift_pulsegen spec\n")
+        log_file1.write(f"\n##############################################################\nChecked CSV file {csv_file}\n")
+        log_file1.write(f"[ERROR_SUMMARY]  : {duplicates.shape[0]} duplicate rows  \n[ERROR_SUMMARY]  : {duplicates1.shape[0]} duplicate FT rows  \n[ERROR_SUMMARY]  : {invalid_clock_ft.shape[0]} invalid entries with no clock or FT\n[ERROR_SUMMARY]  : {empty_fields_rows.shape[0]} invalid entries with empty fields\n")
+        log_file1.write(f"[WARNING_SUMMARY]: {invalid_status.shape[0]} rows with invalid status \n")
+        log_file1.write(f"[INFO_SUMMARY]   : {clk1_count} rows have default_clk spec\n[INFO_SUMMARY]   : {clk2_count} rows have fscanclk_shift_pulsegen spec\n")
+        log_file1.write(f"[INFO_SUMMARY]   : {DE_count} rows have DE_REQ Status\n[INFO_SUMMARY]   : {STO_count} rows have STO_UPD Status\n")
 
-    print(f"Checked CSV file.\n{duplicates.shape[0]} duplicate clocked rows  \n{duplicates1.shape[0]} duplicate FT rows  \n{invalid_status.shape[0]} rows with invalid status \n{invalid_clock_ft.shape[0]} invalid entries with no clock or FT\n{empty_fields_rows.shape[0]} invalid entries with empty fields\n{clk1_count} entries with default_clk")
+    #print(f"\nChecked CSV file {csv_file}\n[ERROR_SUMMARY]  : {duplicates.shape[0]} duplicate rows  \n[ERROR_SUMMARY]  : {duplicates1.shape[0]} duplicate FT rows  \n[WARNING_SUMMARY]: {invalid_status.shape[0]} rows with invalid status \n[ERROR_SUMMARY]  : {invalid_clock_ft.shape[0]} invalid entries with no clock or FT\n[ERROR_SUMMARY]  : {empty_fields_rows.shape[0]} invalid entries with empty fields\n[INFO_SUMMARY]   : {clk1_count} rows have default_clk spec\n[INFO_SUMMARY]   : {clk2_count} rows have fscanclk_shift_pulsegen spec\n")
+    print(f"\n##############################################################\nChecked CSV file {csv_file}\n")
+    print(f"[ERROR_SUMMARY]  : {duplicates.shape[0]} duplicate rows  \n[ERROR_SUMMARY]  : {duplicates1.shape[0]} duplicate FT rows  \n[ERROR_SUMMARY]  : {invalid_clock_ft.shape[0]} invalid entries with no clock or FT\n[ERROR_SUMMARY]  : {empty_fields_rows.shape[0]} invalid entries with empty fields")
+    print(f"[WARNING_SUMMARY]: {invalid_status.shape[0]} rows with invalid status ")
+    print(f"[INFO_SUMMARY]   : {clk1_count} rows have default_clk spec\n[INFO_SUMMARY]   : {clk2_count} rows have fscanclk_shift_pulsegen spec")
+    print(f"[INFO_SUMMARY]   : {DE_count} rows have DE_REQ Status\n[INFO_SUMMARY]   : {STO_count} rows have STO_UPD Status\n")
 
 
 

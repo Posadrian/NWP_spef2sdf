@@ -68,7 +68,8 @@ def check_csv_quality(csv_file):
         # Check if clock column is empty and FT is not empty or NaN
         #invalid_clock_ft = df[df['RefClock'].astype(str).fillna('').str.strip() == '']
         invalid_clock_ft_1 = df[df['RefClock'].fillna('').astype(str).str.strip() == '']
-        invalid_clock_ft = invalid_clock_ft_1[invalid_clock_ft_1['FeedthruPort'].fillna('').astype(str).str.strip().isin(['', 'NA'])]
+        invalid_clock_ft_2 = invalid_clock_ft_1[invalid_clock_ft_1['FeedthruPort'].fillna('').astype(str).str.strip().isin(['', 'NA'])]
+        invalid_clock_ft = invalid_clock_ft_2[invalid_clock_ft_2['PortType'].astype(str).str.strip() != 'clock']
         #invalid_clock_ft = invalid_clock_ft[invalid_clock_ft['FeedthruPort'].fillna('').str.strip() == 'NA']
 
 

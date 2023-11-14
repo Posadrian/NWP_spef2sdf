@@ -251,8 +251,12 @@ while (<IN>) {
        # Round up new delay to nearest multiple of 25?
        $new_dly  = int( ceil($new_dly/$roundto))*$roundto ; 
        $vals[$hdr_ix{"Delay(ps)"}] = $new_dly;
-       if ($vals[$hdr_ix{"Status"}] eq "HEALER") {
+       if ($vals[$hdr_ix{"Status"}] eq "HEALER" || $vals[$hdr_ix{"Status"}] eq "") {
            $vals[$hdr_ix{"Status"}] = "DEF" ;
+                 
+       }
+       if ($vals[$hdr_ix{"Update"}] eq "HEALER" || $vals[$hdr_ix{"Update"}] eq "") {
+           $vals[$hdr_ix{"Update"}] = "UNACK" ;
                  
        }
        #print "TEST: $vals[$hdr_ix{Comment}] $hdr_ix{RefClock} $hdr_ix{Comment}\n";

@@ -251,6 +251,10 @@ while (<IN>) {
        # Round up new delay to nearest multiple of 25?
        $new_dly  = int( ceil($new_dly/$roundto))*$roundto ; 
        $vals[$hdr_ix{"Delay(ps)"}] = $new_dly;
+       if ($vals[$hdr_ix{"Status"}] eq "HEALER") {
+           $vals[$hdr_ix{"Status"}] = "DEF" ;
+                 
+       }
        #print "TEST: $vals[$hdr_ix{Comment}] $hdr_ix{RefClock} $hdr_ix{Comment}\n";
        $newline = join(",", @vals);
        my $diff  = $new_dly - $dly;
@@ -292,7 +296,11 @@ foreach my $line (@newlines) {
          $vals[$hdr_ix{RefClock}] = $c;
          $vals[$hdr_ix{RefClockPin}] = $clk_port{$c};
          $vals[$hdr_ix{"Delay(ps)"}] = $bus_default_clk{$bus}{$c};
-         $vals[$hdr_ix{Comment}] = "default_clk_fix";
+         if ($vals[$hdr_ix{Comment}] ne "") {
+             $vals[$hdr_ix{Comment}] .= ";default_clk_fix";
+         } else {
+             $vals[$hdr_ix{Comment}] .= "default_clk_fix";
+         }
          $newline = join(",", @vals);
          print OUT "$newline\n";
 	 $fix_default_clk = 1;

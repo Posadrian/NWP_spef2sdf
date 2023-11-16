@@ -38,7 +38,9 @@ foreach_in_collection scenario1 [get_scenarios -filter "active==true && setup==t
     echo "[get_object_name $scenario1]"
     current_scenario [get_object_name $scenario1]
     ::healer::fix_unconstrained_ports
-    ::healer::fix_impossible_io_constraints
+    #PV [23WW46] : Removing auto impossible constraint fix , please talk to STO or Priya.V if spec needs to be updated
+
+    #::healer::fix_impossible_io_constraints
     #::healer::fix_bad_feedthru_constraints
 
 }

@@ -48,7 +48,7 @@ golden_df = pd.read_csv(golden1_path)
 # Step 3: Compile regular expressions for port patterns in golden_df
 compiled_patterns = [(re.compile(pattern), row) for pattern, row in zip(golden_df['Port-Regex'], golden_df.itertuples(index=False))]
 
-with open("IOCInv.log", "w") as log_file:
+with open("IOCInv.log", "w") as logfile:
     for index, row in update_df.iterrows():
         port = row['Port']
         ref_clock = row['RefClock']
@@ -56,13 +56,16 @@ with open("IOCInv.log", "w") as log_file:
         last_match = None
 
         for pattern, golden_row in compiled_patterns:
-            if re.match(pattern, port) and golden_row.RefClock == ref_clock:
+            if re.match(pattern, port) and direction == golden_row.Dir:
+                if  golden_row.RefClock != ref_clock:
+                    logfile.write(f"[WARNING]:Clock {port}: {ref_clock} does not match Clock on {pattern}:{golden_row.RefClock} . It will be overwritten")
                 last_match = golden_row
 
         if last_match is not None:
             delay_value = last_match[3]  # Use the exact column name
             #delay_value = last_match._asdict().get('Delay(ps)')  # Use the exact column name
             lib_setup_time = last_match._asdict().get('LibSetupTime')
+            clk = last_match._asdict().get('RefClock')
 
             if pd.notna(delay_value):  # Check if delay_value is not NaN
                 if direction == 'out':
@@ -74,6 +77,7 @@ with open("IOCInv.log", "w") as log_file:
 
                 # Update the delay column in update_df with the best match
                 update_df.at[index, 'Delay(ps)'] = best_match
+                update_df.at[index, 'RefClock'] = clk
                 if tag is not None:
                     update_df.at[index, 'Status'] = tag
 

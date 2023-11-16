@@ -1,0 +1,56 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+
+###########################################################################################################################################
+## The following 4 lines are spec for Tier2 and Tier3 signals ispecified as blanket spec for all buses including Tier0 and Tier1 signals. 
+## The later sections for Tier0 and Tier1 will override these numbers.
+## The output numbers include Clk->Q delay.
+## The Rx numbers are from VMESH spec in memcms. The Tx numbers are from HMESH spec im memcms.
+############################################################################################################################################
+parscfsasfrx2xtx1x,*mesh_rx_*,in,30,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_rx_*,out,70,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_tx_*,in,30,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_tx_*,out,70,uclk_mem,r
+
+###########################################################################################################################################
+####  Spec for Tier0 signals. The output numbers include Clk->Q delay.
+## The Rx numbers are from VMESH spec in memcms. The Tx numbers are from HMESH spec im memcms.
+###########################################################################################################################################
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_valid*,in,80,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_valid*,out,70,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_for_me*,in,30,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_for_me*,out,70,uclk_mem,r
+
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_valid*,in,80,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_valid*,out,70,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_for_me*,in,30,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_for_me*,out,70,uclk_mem,r
+
+###########################################################################################################################################
+####  Spec for Tier1 signals. The output numbers include Clk->Q delay.
+## The Rx numbers are from VMESH spec in memcms. The Tx numbers are from HMESH spec im memcms.
+###########################################################################################################################################
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_dstport*,in,30,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_next_leg_valid*,in,30,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_reserve_token*,in,30,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_this_leg_rxmesh_id*,in,30,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_this_leg_txmesh_id*,in,30,uclk_mem,r,30
+
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_dstport*,out,70,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_next_leg_valid*,out,70,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_reserve_token*,out,70,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_this_leg_rxmesh_id*,out,70,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_rx_*Payload_Producer_this_leg_txmesh_id*,out,70,uclk_mem,r  
+
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_dstport*,in,30,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_next_leg_valid*,in,30,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_reserve_token*,in,30,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_this_leg_rxmesh_id*,in,30,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_this_leg_txmesh_id*,in,30,uclk_mem,r,30
+
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_dstport*,out,70,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_next_leg_valid*,out,70,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_reserve_token*,out,70,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_this_leg_rxmesh_id*,out,70,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_tx_*Payload_Producer_this_leg_txmesh_id*,out,70,uclk_mem,r
+
+parscfsasfrx2xtx1x,*scms_neighbor*,in,80,uclk_mem,r,30

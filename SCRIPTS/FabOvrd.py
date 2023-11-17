@@ -45,27 +45,57 @@ golden_df = pd.read_csv(golden1_path)
 #logging.basicConfig(filename="FabOvrd.log", level=logging.ERROR)
 #logger = logging.getLogger("FabOvrd")
 
-# Step 3: Compile regular expressions for port patterns in golden_df
-compiled_patterns = [(re.compile(pattern), row) for pattern, row in zip(golden_df['Port-Regex'], golden_df.itertuples(index=False))]
+compiled_patterns = []
 
 with open("IOCInv.log", "w") as logfile:
+    # Step 3: Compile regular expressions for port patterns in golden_df
+    #compiled_patterns = [(re.compile('.*' + str(pattern)), row) for pattern, row in zip(golden_df['Port-Regex'], golden_df.itertuples(index=False))]
+    for index, row in golden_df.iterrows():
+        if not str(row).strip() or str(row).startswith("#"):
+            continue
+        port_regex = row['Port-Regex']
+        #print (port_regex)
+        try:
+            compiled_pattern = re.compile('.*' + str(port_regex))
+            compiled_patterns.append((compiled_pattern, row))
+            logfile.write(f"[INFO]: valid regular expression: {port_regex}\n")
+
+        except re.error:
+            # Handle the invalid regular expression
+            logfile.write(f"[ERROR]: Invalid regular expression: {port_regex}\n")
+
+
     for index, row in update_df.iterrows():
+        #if not str(row).strip() or str(row).startswith("#"):
+            #logfile.write(f"[INFO]:SKIPPED LINE:SPEC:{row}\n\n")
+            #continue
+
         port = row['Port']
         ref_clock = row['RefClock']
         direction = row['Dir']
         last_match = None
+        #print (port)
 
         for pattern, golden_row in compiled_patterns:
             if re.match(pattern, port) and direction == golden_row.Dir:
                 if  golden_row.RefClock != ref_clock:
-                    logfile.write(f"[WARNING]:Clock {port}: {ref_clock} does not match Clock on {pattern}:{golden_row.RefClock} . It will be overwritten")
+                    logfile.write(f"[WARNING]:Clock {port}: {ref_clock} does not match Clock on {pattern}:{golden_row.RefClock} . It will be overwritten\n")
                 last_match = golden_row
+                logfile.write(f"[INFO]:MATCH:GOLDEN:{pattern}:SPEC:{port}\n\n")
+            #else:
+                #logfile.write(f"[INFO]:NO_MATCH:GOLDEN:{pattern}:SPEC:{port}\n\n")
+                #set hi = 0
+                
+                
+
 
         if last_match is not None:
             delay_value = last_match[3]  # Use the exact column name
             #delay_value = last_match._asdict().get('Delay(ps)')  # Use the exact column name
-            lib_setup_time = last_match._asdict().get('LibSetupTime')
-            clk = last_match._asdict().get('RefClock')
+            #lib_setup_time = last_match._asdict().get('LibSetupTime')
+            #clk = last_match._asdict().get('RefClock')
+            lib_setup_time = last_match['LibSetupTime']
+            clk = last_match['RefClock']
 
             if pd.notna(delay_value):  # Check if delay_value is not NaN
                 if direction == 'out':

@@ -1,0 +1,81 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+
+###########################################################################################################################################
+### Spec for AD add signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+parscfubrd2dcbbtop,*AD*add*is_valid*,out,254.5,uclk_mem,r,
+parscfubrd2dcbbtop,*AD*add*header*,out,97.5,uclk_mem,r,
+parscfubrd2dcbbtop,*AD*add*dst_id*,out,290.16,uclk_mem,r,
+parscfubrd2dcbbtop,*AD*add*early_valid*,out,227,uclk_mem,r,
+parscfubrd2dcbbtop,*AD*add*credit_valid*,in,87.5,uclk_mem,r,30
+
+###########################################################################################################################################
+### Spec for AK add signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+parscfubrd2dcbbtop,*AK*add*is_valid*,out,97.5,uclk_mem,r,
+parscfubrd2dcbbtop,*AK*add*header*,out,87,uclk_mem,r,
+parscfubrd2dcbbtop,*AK*add*dst_id*,out,97.5,uclk_mem,r,
+parscfubrd2dcbbtop,*AK*add*early_valid*,out,97.5,uclk_mem,r,
+parscfubrd2dcbbtop,*AK*add*credit_valid*,in,82.5,uclk_mem,r,30
+
+###########################################################################################################################################
+### Spec for AKC add signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+parscfubrd2dcbbtop,*AKC*add*is_valid*,out,87,uclk_mem,r,
+parscfubrd2dcbbtop,*AKC*add*header*,out,87,uclk_mem,r,
+parscfubrd2dcbbtop,*AKC*add*dst_id*,out,87,uclk_mem,r,
+parscfubrd2dcbbtop,*AKC*add*early_valid*,out,87,uclk_mem,r,
+parscfubrd2dcbbtop,*AKC*add*credit_valid*,in,7,uclk_mem,r,30
+
+###########################################################################################################################################
+### Spec for BL add signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+parscfubrd2dcbbtop,*BL*add*is_valid*,out,97.5,uclk_mem,r,
+parscfubrd2dcbbtop,*BL*add*header*,out,87,uclk_mem,r,
+parscfubrd2dcbbtop,*BL*add*dst_id*,out,87,uclk_mem,r,
+parscfubrd2dcbbtop,*BL*add*early_valid*,out,87,uclk_mem,r,
+parscfubrd2dcbbtop,*BL*add*credit_valid*,in,82.5,uclk_mem,r,30
+parscfubrd2dcbbtop,*BL*add*Data*,out,87,uclk_mem,r,
+
+###########################################################################################################################################
+### Spec for global signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+parscfubrd2dcbbtop,*add*global*,out,87,uclk_mem,r,
+parscfubrd2dcbbtop,*add*link*,out,87,uclk_mem,r,
+parscfubrd2dcbbtop,*add*link*,in,7,uclk_mem,r,30
+
+###########################################################################################################################################
+### Spec for AD drop signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+parscfubrd2dcbbtop,*AD*drop*is_valid*,in,87.5,uclk_mem,r,30
+parscfubrd2dcbbtop,*AD*drop*header*,in,49,uclk_mem,r,30
+parscfubrd2dcbbtop,*AD*drop*early_valid*,in,56,uclk_mem,r,30
+
+###########################################################################################################################################
+### Spec for AK drop signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+parscfubrd2dcbbtop,*AK*drop*is_valid*,in,7,uclk_mem,r,30
+parscfubrd2dcbbtop,*AK*drop*header*,in,7,uclk_mem,r,30
+parscfubrd2dcbbtop,*AK*drop*early_valid*,in,7,uclk_mem,r,30
+
+###########################################################################################################################################
+### Spec for AKC drop signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+parscfubrd2dcbbtop,*AKC*drop*is_valid*,in,120,uclk_mem,r,30
+parscfubrd2dcbbtop,*AKC*drop*header*,in,80,uclk_mem,r,30
+parscfubrd2dcbbtop,*AKC*drop*early_valid*,in,67,uclk_mem,r,30
+
+###########################################################################################################################################
+### Spec for BL drop signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+parscfubrd2dcbbtop,*BL*drop*is_valid*,in,52.5,uclk_mem,r,30
+parscfubrd2dcbbtop,*BL*drop*header*,in,70,uclk_mem,r,30
+parscfubrd2dcbbtop,*BL*drop*early_valid*,in,70,uclk_mem,r,30
+parscfubrd2dcbbtop,*BL*drop*data*,in,100,uclk_mem,r,30
+
+###########################################################################################################################################
+### Spec for global signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+parscfubrd2dcbbtop,*drop*global*,in,80,uclk_mem,r,30
+parscfubrd2dcbbtop,*drop*link*,in,7,uclk_mem,r,30
+parscfubrd2dcbbtop,*drop*link*,out,87,uclk_mem,r,

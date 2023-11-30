@@ -11,5 +11,5 @@ parscfubruioadak_c4r2,ubr8_req_rsp_ubr_ufi_agent*_a2f_global_A2F_*,out,220,uclk_
 parscfubruioadak_c4r2,req_rsp_ubr_uio_type2_rsp_ufi_add_lnk_*,out,220,uclk_io,r,NA
 parscfubruioadak_c4r2,ubr8_req_rsp_ubr_type2_hiop_*_ufi_*,in,150,uclk_io,r,30
 parscfubruioadak_c4r2,ubr8_req_rsp_ubr_type2_hiop_*_ufi_*,out,190,uclk_io,r,NA
-parscfubruioadak_c4r2,ubr8_req_rsp_ubr_type2_iommu_*_ufi_,in,150,uclk_io,r,30
-parscfubruioadak_c4r2,ubr8_req_rsp_ubr_type2_iommu_*_ufi_,out,190,uclk_io,r,NA
+parscfubruioadak_c4r2,ubr8_req_rsp_ubr_type2_iommu_*_ufi_*,in,150,uclk_io,r,30
+parscfubruioadak_c4r2,ubr8_req_rsp_ubr_type2_iommu_*_ufi_*,out,190,uclk_io,r,NA

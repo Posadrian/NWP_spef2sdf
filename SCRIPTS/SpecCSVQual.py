@@ -54,7 +54,7 @@ def check_csv_quality(csv_file):
                 log_file1.write("\n")
 
 
-        invalid_status = df[~df['Status'].fillna('').isin(['DE_REQ', 'STO_UPD', ''])]
+        invalid_status = df[~df['Status'].fillna('').isin(['DE_REQ', 'STO_UPD', '', 'DEF', 'HEALER'])]
         if not invalid_status.empty:
             with open("invalid_status_entries.log", "w") as log_file:
                 log_file1.write("\n###INVALID STATUS ###\n")

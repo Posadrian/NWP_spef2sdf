@@ -23,5 +23,11 @@ if {[file exists /nfs/site/disks/xpg_dmrhub_0122/git/spec2sdf_public/SCRIPTS/io_
     echo "HEALER SPEC: Could not Generate Seed Spec"    
 
 }
+
+if { [file exists /nfs/site/disks/xpg_dmrhub_0156/git/spec2sdf_public/SCRIPTS/clock_update.tcl] } {
+    source /nfs/site/disks/xpg_dmrhub_0156/git/spec2sdf_public/SCRIPTS/clock_update.tcl
+}
+
+
 cd $cur_dir
 puts "HEALER SPEC DONE:  RESET to Current directory: [pwd]"

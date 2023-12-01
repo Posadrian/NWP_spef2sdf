@@ -211,7 +211,7 @@ while (<IN>) {
        my $clk   = $vals[$hdr_ix{RefClock}];
        my $ct    = $clk_ct{$clk};
        my $is_ft = ($vals[$hdr_ix{FeedthruPort}] eq "NA") || ($vals[$hdr_ix{FeedthruPort}] eq "")  ? 0 : 1 ;
-       my $frz_spec  = ($vals[$hdr_ix{Status}] eq "STO_UPD") || ($vals[$hdr_ix{Status}] eq "DE_REQ")  ? 1 : 0 ;
+       my $frz_spec  = ($vals[$hdr_ix{Status}] eq "HEALER") || ($vals[$hdr_ix{Status}] eq "")  ? 0 : 1 ;
        #my $is_ft = 0 ;
        #if ( $vals[$hdr_ix{FeedthruPort}] ne "NA" and $vals[$hdr_ix{FeedthruPort}] != "") {
        #    $is_ft = 1;

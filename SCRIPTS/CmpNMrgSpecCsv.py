@@ -28,7 +28,7 @@ def compare_rows(golden_row, new_row, approved_log_file, unapproved_log_file, lo
         if pd.isna(golden_val) and pd.isna(new_val):
             continue  # Both values are NaN
         
-        if isinstance(golden_val, float) and isinstance(new_val, float):
+        if isinstance(golden_val, (int, float)) and isinstance(new_val, (int, float)):
             if not np.isclose(golden_val, new_val, rtol=1e-9):
                 write_difference_to_log(golden_row['Port'], col, golden_val, new_val, golden_row['Status'], approved_log_file, unapproved_log_file, log_file)
         else:

@@ -52,6 +52,8 @@ def compare_csvs(golden_df, new_df):
 
 def compare_and_output(golden_file, new_file):
     # Read CSV files
+    #golden_df = pd.read_csv(golden_file, header=0, low_memory=False)
+    #new_df = pd.read_csv(new_file, header=0, low_memory=False)
     golden_df = pd.read_csv(golden_file, header=0)
     new_df = pd.read_csv(new_file, header=0)
 
@@ -61,8 +63,23 @@ def compare_and_output(golden_file, new_file):
     only_golden = golden_df[~golden_df['Port'].isin(new_df['Port'])]
 
     # Write unique entries to separate files
-    only_new.to_csv('only_new.csv', index=False)
-    only_golden.to_csv('only_golden.csv', index=False)
+    only_new.to_csv('only_new.csv', index=False, header=False)
+    only_golden.to_csv('only_golden.csv', index=False, header=False)
+
+    # Convert the 'Status' column to strings
+    new_df['Status'] = new_df['Status'].astype(str)
+    # Convert the 'Status' column to strings
+    golden_df['Status'] = golden_df['Status'].astype(str)
+
+    # Check in new_df
+    new_status_check = new_df[(new_df['Status'] == 'DE_REQ') | (new_df['Status'] == 'STO_UPD')]
+
+    # Check in golden_df
+    golden_status_check = golden_df[(golden_df['Status'] == 'DE_REQ') | (golden_df['Status'] == 'STO_UPD')]
+
+    # Concatenate the two DataFrames vertically
+    concatenated_df = pd.concat([golden_status_check, new_status_check], ignore_index=True)
+    concatenated_df.to_csv('STO_DE_REVIEW_Status.csv', index=False)
 
     # Find common entries and compare for differences
     compare_csvs(golden_df, new_df)

@@ -1,0 +1,25 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+parscfubruiodatatype1,*_ubr_type1_BL_drop_0_NIP__D*_Receiver_*,in,220,uclk_io,r,30
+parscfubruiodatatype1,*ubr_type1_BL_add_0_NIP__Add__Payload_Transmitter_credit_valid[*],in,220,uclk_io,r,30
+parscfubruiodatatype1,*ubr_type1_BL_add_0_NIP__Add__Payload_Transmitter_*_valid,out ,260,uclk_io,r,NA
+parscfubruiodatatype1,*ubr_type1_BL_add_0_NIP__Add__Payload_Transmitter_dst_id[*]      ,out ,260,uclk_io,r,NA
+parscfubruiodatatype1,*ubr_type1_BL_add_0_*_Transmitter*[*],out ,260,uclk_io,r,NA
+parscfubruiodatatype1,*_ubr_type1_BL_drop_2_NIP__D*_Receiver_*,in,220,uclk_io,r,30
+parscfubruiodatatype1,*ubr_type1_BL_add_2_NIP__Add__Payload_Transmitter_credit_valid[*],in,220,uclk_io,r,30
+parscfubruiodatatype1,*ubr_type1_BL_add_2_NIP__Add__Payload_Transmitter_*_valid,out ,260,uclk_io,r,NA
+parscfubruiodatatype1,*ubr_type1_BL_add_2_NIP__Add__Payload_Transmitter_dst_id[*],out ,260,uclk_io,r,NA
+parscfubruiodatatype1,*ubr_type1_BL_add_1_*_Transmitter*[*],out ,260,uclk_io,r,NA
+parscfubruiodatatype1,*_ubr_type1_BL_drop_1_NIP__D*_Receiver_*,in,100,uclk_io,r,30
+parscfubruiodatatype1,*ubr_type1_BL_add_1_NIP__Add__Payload_Transmitter_credit_valid[*],in,100,uclk_io,r,30
+parscfubruiodatatype1,*ubr_type1_BL_add_1_NIP__Add__Payload_Transmitter_*_valid,out ,140,uclk_io,r,NA
+parscfubruiodatatype1,*ubr_type1_BL_add_1_*_Transmitter*[*],out ,140,uclk_io,r,NA
+parscfubruiodatatype1,*_ubr_type1_BL_drop_3_NIP__D*_Receiver_*,in,100,uclk_io,r,30
+parscfubruiodatatype1,*ubr_type1_BL_add_3_NIP__Add__Payload_Transmitter_credit_valid[*],in,100,uclk_io,r,30
+parscfubruiodatatype1,*ubr_type1_BL_add_3_NIP__Add__Payload_Transmitter_*_valid,out ,140,uclk_io,r,NA
+parscfubruiodatatype1,*ubr_type1_BL_add_3_*_Transmitter*[*],out ,140,uclk_io,r,NA
+parscfubruiodatatype1,*ubr_type1_BL_add_4_NIP__Add__Payload_Transmitter_credit_valid[*],in,165,uclk_io,r,30
+parscfubruiodatatype1,*_ubr_type1_BL_drop_4_NIP__D*_Receiver_*,in,165,uclk_io,r,30
+parscfubruiodatatype1,*ubr_type1_BL_add_4_NIP__Add__Payload_Transmitter_dst_id*,out ,225,uclk_io,r,NA
+parscfubruiodatatype1,*ubr_type1_BL_add_4_NIP__Add__Payload_Transmitter*_valid,out ,225,uclk_io,r,NA
+parscfubruiodatatype1,*ubr_type1_BL_add_4_NIP__Add__Payload_Transmitter_header[*],out ,225,uclk_io,r,NA
+parscfubruiodatatype1,*ubr_type1_BL_add_4_NIP__Data_Transmitter_body[*],out ,225,uclk_io,r,NA

@@ -1,0 +1,79 @@
+#nbfeeder start --name specmodel_build
+#nbtask load --target specmodel_build /nfs/site/disks/xpg_dmrhub_0156/git/spec2sdf_public/SCRIPTS/spectiming.task.release 
+#this task file is for spec model 
+#before start task
+#make sure env var is existing for ward , block , build_dir
+task envchceck {
+SubmissionArgs --class SLES12&&5G
+Queue zsc15_express {
+Qslot /XPG/dmrio/be/fct 
+}
+Jobs {
+/nfs/site/disks/xpg_dmrhub_0156/git/spec2sdf_public/SCRIPTS/checkenv.py
+}
+}
+
+task timingbuild
+{
+SubmissionArgs --class SLES12&&256G&&4C
+DependsOn envchceck [OnSuccess] 
+Queue zsc15_express {
+Qslot /XPG/dmrio/be/fct 
+}
+Jobs {
+#source $ward/runs/dmrimh1/1276.4/sta_pt/outputs/run.all.csh
+#touch a
+${ward}/runs/dmrimh1/1276.4/sta_pt/outputs/run.all.csh wait
+}	
+}
+
+task timingbuild_break
+{
+DependsOn timingbuild [OnSuccess] 
+SubmissionArgs --class SLES12&&5G
+Queue zsc15_express {
+Qslot /XPG/dmrio/be/fct 
+}
+Jobs {
+nbjob run sleep 30
+}	
+}
+
+task caliberbuild_promote
+{
+SubmissionArgs --class SLES12&&50G
+DependsOn timingbuild_break [OnSuccess]
+Queue zsc15_express {
+Qslot /XPG/dmrio/be/fct 
+}
+Jobs {
+#setenv first and then use var touch ${testward}/b 
+#touch ${ward}/b 
+${ward}/global/snps/sta_pt/promote.tcl -R sta_pt -B ${block} -F
+}	
+}
+
+task caliberbuild_promote_break 
+{
+SubmissionArgs --class SLES12&&5G
+DependsOn caliberbuild_promote [OnSuccess]
+Queue zsc15_express {
+Qslot /XPG/dmrio/be/fct 
+}
+Jobs {
+nbjob run sleep 30
+}	
+}
+
+task caliberbuild_run
+{
+SubmissionArgs --class SLES12&&256G
+DependsOn caliberbuild_promote_break [OnSuccess]
+Queue zsc15_express {
+Qslot /XPG/dmrio/be/fct 
+}
+Jobs {
+#touch ${ward}/c 
+${ward}/global/snps/intel_caliber/intel_caliber.csh -B ${build_dir} -D ${block} -F intel_caliber -O func.nom.TT_100.tttt
+}	
+}

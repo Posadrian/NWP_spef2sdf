@@ -1,0 +1,41 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+#DFI common MCO: init_start, phyupd_ack, 3 bits/parmccom,	MC->DDRIO	out	85
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_stat_init_start,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_phyupd_ack,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_phyupd_ack_0,out,85,dficlk,r,NA
+
+#DFI common non-MCO, 27 bits/parmccom,MC->DDRIO,	output,	85
+parmccom,dfi_adhoc_train_reset,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_lp_ctrl_req,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_lp_ctrl_wakeup*,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_lp_data_req,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_lp_data_wakeup*,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_reset_n_p0,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_reset_n_p1,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_reset_n_p2,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_reset_n_p3,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_twoN_mode,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_ctrlupd_req,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_ctrlupd_req_0,out,85,dficlk,r,NA
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_stat_frequency*,out,85,dficlk,r,NA
+
+#lp_ctrl_ack, 1 bit/parmccom,	DDRIO->MC,	input,	-85
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_lp_ctrl_ack,in,-85,dficlk,r,30
+
+#DFI common with 0 logic gate, 11 bits/parmccom,	DDRIO->MC,	input, -80
+parmccom,ddr1chg4_mc_2_0_dfi_ch0a_phyupd_req,in,-80,dficlk,r,30
+parmccom,ddr1chg4_mc_2_0_dfi_ch0a_phyupd_type*,in,-80,dficlk,r,30
+parmccom,ddr1chg4_mc_2_0_dfi_ch0b_phyupd_req,in,-80,dficlk,r,30
+parmccom,ddr1chg4_mc_2_0_dfi_ch0b_phyupd_type*,in,-80,dficlk,r,30
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_alert_n_a0,in,-80,dficlk,r,30
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_alert_n_a1,in,-80,dficlk,r,30
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_alert_n_a2,in,-80,dficlk,r,30
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_alert_n_a3,in,-80,dficlk,r,30
+parmccom,mcscheds_common_wrapper0_mcc_mc_2_0_dfi_common_0dfi_common_dfi_common_lp_data_ack,in,-80,dficlk,r,30
+
+#DFI common MCO: init_complete,  ctrlupd_ack, 3bits/parmccom,	DDRIO->MC,	input, -80
+parmccom,ddr1chg4_mc_2_0_dfi_ch0_init_complete,in,-80,dficlk,r,30
+parmccom,ddr1chg4_mc_2_0_dfi_ch0a_ctrlupd_ack,in,-80,dficlk,r,30
+parmccom,ddr1chg4_mc_2_0_dfi_ch0b_ctrlupd_ack,in,-80,dficlk,r,30
+
+

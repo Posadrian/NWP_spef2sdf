@@ -47,7 +47,7 @@ golden_df = pd.read_csv(golden1_path)
 
 compiled_patterns = []
 
-with open("IOCInv.log", "w") as logfile:
+with open("FabOvrd.log", "w") as logfile:
     # Step 3: Compile regular expressions for port patterns in golden_df
     #compiled_patterns = [(re.compile('.*' + str(pattern)), row) for pattern, row in zip(golden_df['Port-Regex'], golden_df.itertuples(index=False))]
     for index, row in golden_df.iterrows():

@@ -108,6 +108,7 @@ with open("FabOvrd.log", "w") as logfile:
                 # Update the delay column in update_df with the best match
                 update_df.at[index, 'Delay(ps)'] = best_match
                 update_df.at[index, 'RefClock'] = clk
+                update_df.at[index, 'RefClkPin'] = clk
                 if tag is not None:
                     update_df.at[index, 'Status'] = tag
 

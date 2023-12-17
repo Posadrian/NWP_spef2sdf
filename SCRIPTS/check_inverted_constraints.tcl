@@ -1,14 +1,15 @@
 source /nfs/site/disks/home_user/sangsooy/.proc.syun
 
-proc findOwner {inputStr ownerDict} {
+set startTime [clock seconds]
+
+proc findOwner {inputStr} {
     # Define a list of owner keywords
     set owners {"northcap0" "northcap1" "northcap2" "northcap3" "northcap4" "center0" "center1" "center2" "southcap0" "southcap1" "memtop" "membotleft" "membotright"}
     # Split the input string by comma and get the second column
     set columns [split $inputStr ","]
     if {[llength $columns] < 2} {
         puts "Error: Input string does not have a second column."
-        dict set ownerDict "error" $inputStr 1
-        return [list "error" $ownerDict]
+        return "error"
     }
     set secondColumn [lindex $columns 1]
 
@@ -16,17 +17,14 @@ proc findOwner {inputStr ownerDict} {
     foreach owner $owners {
         # Check if the input string matches the owner keyword
         if {[regexp "/memtopleft/|/memtopright/" $secondColumn]} {
-            dict set ownerDict memtop $inputStr 1
-            return [list memtop $ownerDict]
+            return "memtop"
         } elseif {[regexp "/$owner/" $secondColumn]} {
             # Record the match in the dictionary
-            dict set ownerDict $owner $inputStr 1
-            return [list $owner $ownerDict]
+            return $owner
         }
     }
     puts "No owner found for the string '$inputStr'."
-    dict set ownerDict "unknown" $inputStr 1
-    return [list "unknown" $ownerDict]
+    return "unknown"
 }
 
 
@@ -167,7 +165,14 @@ puts $out "Block,TotalPins,NoPath,IsPath,ConstrainedPath ( WithDummyClk ),Uncons
 set out1 [open ./detail.csv w]
 set out1head "Block,Pin,Direction,IsPath,IsConstrained,UnconsReason,Slack,StartClock,EndClock,StartPoint,EndPoint,Comment,AR"
 puts $out1 $out1head 
-set myDict {}
+# Check if the array myArray exists
+if { [info exists myArray] } {
+    # If it exists, unset the array
+    unset myArray
+}
+# Reinitialize as an empty array
+array set myArray {}
+
 
 foreach bname $block_list {
 	puts "Block : $bname"
@@ -299,24 +304,30 @@ foreach bname $block_list {
 			}
 			set line "$bname,$pname,$pdir,$is_path,$is_cons,$uncons_reason,$slk,$sttck,$endck,$sttpt,$endpt,$cmt,$ar"
 			puts $out1 $line  
-			set result [findOwner $line $myDict] 
-			set ownerTile [lindex $result 0]
-			set myDict [lindex $result 1]
+			set owner [findOwner $line] 
+                        # Check if key 'A' exists in the array
+			if { ![info exists myArray($owner)] } {
+    				# Open the file and store the file handler
+                                set filehandler [open "detail_$owner.csv" w] 
+    				set myArray($owner) $filehandler 
+                                puts $filehandler "Owner,$out1head" 
+			}
+                        set filehandler $myArray($owner)
+			puts $filehandler "$owner,$line"
 		}
 	}
 	puts $out "$bname,$num_pins,$num_no_path,$num_is_path,$num_path_cons ( $num_path_cons_dummyclk ),$num_path_uncons,$num_path_uncons_noclk,$num_path_uncons_dummyclk,$num_path_uncons_async,$num_path_uncons_other"
 }
 close $out1
 close $out
+set endTime [clock seconds]
 
-set owners {"northcap0" "northcap1" "northcap2" "northcap3" "northcap4" "center0" "center1" "center2" "southcap0" "southcap1" "memtop" "membotleft" "membotright" "unknown" "error"}
-foreach owner $owners {
-   set outt [open "./detail_$owner.csv" w]	
-   puts $outt $out1head
-   if [dict exists $myDict $owner] {
-      foreach line [dict keys [dict get $myDict $owner]] {
-	  puts $outt $line    	
-      }	      
-   }	   
-   close $outt
+# Calculate duration
+set duration [expr {$endTime - $startTime}]
+# Output the duration
+redirect -file time_check_new.1.log {puts "Time taken: $duration seconds"}
+
+foreach key [array names myArray] {
+    set value $myArray($key)
+    close $value
 }

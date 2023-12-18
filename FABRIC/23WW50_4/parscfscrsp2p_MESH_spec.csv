@@ -1,0 +1,55 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+
+###########################################################################################################################################
+## The following 4 lines are spec for Tier2 and Tier3 signals ispecified as blanket spec for all buses including Tier0 and Tier1 signals. 
+## The later sections for Tier0 and Tier1 will override these numbers.
+## The output numbers include Clk->Q delay.
+############################################################################################################################################
+parscfscrsp2p,*mesh_tx_*,in,103,uclk_io,r,30
+parscfscrsp2p,*mesh_tx_*,out,108,uclk_io,r
+
+
+###########################################################################################################################################
+####  Spec for Tier0 signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+parscfscrsp2p,*mesh_tx_*Payload_Consumer_valid*,in,183,uclk_io,r,30
+parscfscrsp2p,*mesh_tx_*Link_Consumer_valid*,in,183,uclk_io,r,30
+parscfscrsp2p,*mesh_tx_*Link_Consumer_for_me*,in,183,uclk_io,r,30
+parscfscrsp2p,*mesh_tx_*Payload_Consumer_for_me*,in,183,uclk_io,r,30
+
+parscfscrsp2p,*mesh_tx_*Payload_Producer_for_me*,out,91,uclk_io,r
+parscfscrsp2p,*mesh_tx_*Link_Producer_valid*,out,91,uclk_io,r
+parscfscrsp2p,*mesh_tx_*Link_Producer_for_me*,out,91,uclk_io,r
+parscfscrsp2p,*mesh_tx_*Payload_Producer_valid*,out,91,uclk_io,r
+
+
+###########################################################################################################################################
+####  Spec for Tier1 signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+parscfscrsp2p,*mesh_tx_*Payload_Consumer_dstport*,in,167,uclk_io,r,30
+parscfscrsp2p,*mesh_tx_*Payload_Consumer_next_leg_valid*,in,167,uclk_io,r,30
+parscfscrsp2p,*mesh_tx_*Payload_Consumer_reserve_req*,in,167,uclk_io,r,30
+parscfscrsp2p,*mesh_tx_*Payload_Consumer_reserve_token*,in,167,uclk_io,r,30
+parscfscrsp2p,*mesh_tx_*Payload_Consumer_this_leg_rxmesh_id*,in,167,uclk_io,r,30
+parscfscrsp2p,*mesh_tx_*Payload_Consumer_this_leg_txmesh_id*,in,167,uclk_io,r,30
+
+parscfscrsp2p,*mesh_tx_*_in_Mesh__Globals_Consumer_fatal*,in,167,uclk_io,r,30
+parscfscrsp2p,*mesh_tx_*_in_Mesh__Globals_Consumer_viral*,in,167,uclk_io,r,30
+parscfscrsp2p,*mesh_tx_*_ll_cr_Mesh__Link_Consumer_dst_txmesh_id*,in,167,uclk_io,r,30
+parscfscrsp2p,*mesh_tx_*mesh_tx_*_ll_cr_Mesh__Link_Consumer_reserve_req*,in,167,uclk_io,r,30
+parscfscrsp2p,*mesh_tx_*_ll_cr_Mesh__Link_Consumer_reserve_token*,in,167,uclk_io,r,30
+
+parscfscrsp2p,*mesh_tx_*Payload_Producer_dstport*,out,97,uclk_io,r
+parscfscrsp2p,*mesh_tx_*Payload_Producer_next_leg_valid*,out,97,uclk_io,r
+parscfscrsp2p,*mesh_tx_*Payload_Producer_reserve_req*,out,97,uclk_io,r
+parscfscrsp2p,*mesh_tx_*Payload_Producer_reserve_token*,out,97,uclk_io,r
+parscfscrsp2p,*mesh_tx_*Payload_Producer_this_leg_rxmesh_id*,out,97,uclk_io,r
+parscfscrsp2p,*mesh_tx_*Payload_Producer_this_leg_txmesh_id*,out,97,uclk_io,r
+
+parscfscrsp2p,*mesh_tx_*_Mesh__Globals_Producer_fatal*,out,97,uclk_io,r
+parscfscrsp2p,*mesh_tx_*_Mesh__Globals_Producer_viral*,out,97,uclk_io,r
+parscfscrsp2p,*mesh_tx_*_ll_cr_Mesh__Link_Producer_dst_txmesh_id*,out,97,uclk_io,r
+parscfscrsp2p,*mesh_tx_*_ll_cr_Mesh__Link_Producer_reserve_req*,out,97,uclk_io,r
+parscfscrsp2p,*mesh_tx_*_ll_cr_Mesh__Link_Producer_reserve_token*,out,97,uclk_io,r
+
+

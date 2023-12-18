@@ -90,7 +90,7 @@ with open("FabOvrd.log", "w") as logfile:
 
 
         if last_match is not None:
-            delay_value = last_match[3]  # Use the exact column name
+            delay_value = float(last_match[3])  # Use the exact column name
             #delay_value = last_match._asdict().get('Delay(ps)')  # Use the exact column name
             #lib_setup_time = last_match._asdict().get('LibSetupTime')
             #clk = last_match._asdict().get('RefClock')
@@ -101,14 +101,14 @@ with open("FabOvrd.log", "w") as logfile:
                 if direction == 'out':
                     best_match = delay_value
                 elif direction == 'in' and pd.notna(lib_setup_time) and lib_setup_time not in [None, 'NA', '']:
-                    best_match = delay_value + float(lib_setup_time)
+                    best_match = float(delay_value) + float(lib_setup_time)
                 else:
                     best_match = delay_value
 
                 # Update the delay column in update_df with the best match
-                update_df.at[index, 'Delay(ps)'] = best_match
+                update_df.at[index, 'Delay(ps)'] = round(best_match, 2)
                 update_df.at[index, 'RefClock'] = clk
-                update_df.at[index, 'RefClkPin'] = clk
+                update_df.at[index, 'RefClockPin'] = clk
                 if tag is not None:
                     update_df.at[index, 'Status'] = tag
 

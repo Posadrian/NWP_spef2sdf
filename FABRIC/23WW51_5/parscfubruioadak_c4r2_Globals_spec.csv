@@ -1,0 +1,13 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+parscfubruioadak_c4r2,*Igr2EgrBLShrCrdRtnUnnnH*,in,65,uclk_io,r,30
+parscfubruioadak_c4r2,*Igr2EgrBLP2PShrCrdRtnUnnnH*,in,65,uclk_io,r,30
+parscfubruioadak_c4r2,*akc_crdt_ret_for_bl_per_port_U202H*,out,105,uclk_io,r,NA
+parscfubruioadak_c4r2,*_ubr_data_only_req_Unn1H*,out,140,uclk_io,r,NA
+parscfubruioadak_c4r2,*_ubr_data_only_ack_Unn6H*,in,100,uclk_io,r,30
+parscfubruioadak_c4r2,*ubr_uio*_*ConfigSerialOutUnn2H_7_0*,in,100,uclk_io,r,30
+parscfubruioadak_c4r2,*ubr_uio*_link_distressUnnH.*,in,100,uclk_io,r,30
+parscfubruioadak_c4r2,*ubr_uio*_ubr_resource_utilization_out_*,out,140,uclk_io,r,NA
+parscfubruioadak_c4r2,*ubr_uio*_ubr_resource_utilization_in_*,in,100,uclk_io,r,30
+parscfubruioadak_c4r2,*ubr_uio*_DataShiftQueueNotEmptyQactivePerPortU107H*,in,100,uclk_io,r,30
+parscfubruioadak_c4r2,*ubr_uio*_DataUfiCrdtRetPendingPerPortUnn1H_*,in,100,uclk_io,r,30
+parscfubruioadak_c4r2,*ubr_uio*_Vn0ReqtoDataRingOut*,out,140,uclk_io,r,NA

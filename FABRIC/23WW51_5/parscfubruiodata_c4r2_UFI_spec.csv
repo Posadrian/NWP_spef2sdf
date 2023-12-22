@@ -1,0 +1,11 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+parscfubruiodata_c4r2,ubr8_data_ubr_type2_spk_l0_ufi_a2f_data_Fabric_A2F_data*,in,100,uclk_io,r,30
+parscfubruiodata_c4r2,ubr8_data_ubr_type2_spk_l0_ufi_a2f_data_Fabric_A2F_data*,out,140,uclk_io,r,NA
+parscfubruiodata_c4r2,ubr8_data_ubr_type2_iommu_l0_ufi_a2f_data_Fabric_A2F_data*,in,150,uclk_io,r,30
+parscfubruiodata_c4r2,ubr8_data_ubr_type2_iommu_l0_ufi_f2a_data_Fabric_F2A_data*,in,150,uclk_io,r,30
+parscfubruiodata_c4r2,ubr8_data_ubr_type2_iommu_l0_ufi_f2a_data_Fabric_F2A_data_*,out,190,uclk_io,r,NA
+parscfubruiodata_c4r2,ubr8_data_ubr_type2_iommu_l0_ufi_a2f_data_Fabric_A2F_data*,out,190,uclk_io,r,NA
+parscfubruiodata_c4r2,ubr8_data_ubr_type2_hiop_l0_ufi_a2f_data_Fabric_A2F_data_*,in,150,uclk_io,r,30
+parscfubruiodata_c4r2,ubr8_data_ubr_type2_hiop_l0_ufi_f2a_data_Fabric_F2A_data_*,in,150,uclk_io,r,30
+parscfubruiodata_c4r2,ubr8_data_ubr_type2_hiop_l0_ufi_a2f_data_Fabric_A2F_data_*,out,190,uclk_io,r,NA
+parscfubruiodata_c4r2,ubr8_data_ubr_type2_hiop_l0_ufi_f2a_data_Fabric_F2A_data_*,out,190,uclk_io,r,NA

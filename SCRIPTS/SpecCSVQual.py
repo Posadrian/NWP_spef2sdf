@@ -38,9 +38,9 @@ def check_csv_quality(csv_file):
                 log_file1.write("\n### DUPLICATED CLOCKED ROWS###\n")
                 for index, row in duplicates.iterrows():
                     log_file.write(f"[ERROR]: {row['Port']} and {row['RefClock']} have duplicate entry\n")
-                    log_file.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file.write(f"Row {index + 1}: {row.tolist()}\n\n")
                     log_file1.write(f"[ERROR]: {row['Port']} and {row['RefClock']} have duplicate entry\n")
-                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n\n")
                 log_file.write("\n")
                 log_file1.write("\n")
         if not duplicates1.empty:
@@ -48,9 +48,9 @@ def check_csv_quality(csv_file):
                 log_file1.write("\n### DUPLICATED FT ROWS###\n")
                 for index, row in duplicates1.iterrows():
                     log_file.write(f"[ERROR]: {row['Port']} and {row['FeedthruPort']} have duplicate entry\n")
-                    log_file.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file.write(f"Row {index + 1}: {row.tolist()}\n\n")
                     log_file1.write(f"[ERROR]: {row['Port']} and {row['FeedthruPort']} have duplicate entry\n")
-                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n\n")
                 log_file.write("\n")
                 log_file1.write("\n")
 
@@ -61,9 +61,9 @@ def check_csv_quality(csv_file):
                 log_file1.write("\n###INVALID STATUS ###\n")
                 for index, row in invalid_status.iterrows():
                     log_file.write(f"[WARNING]: Row {index + 1} has invalid status {row['Status']}\n")
-                    log_file.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file.write(f"Row {index + 1}: {row.tolist()}\n\n")
                     log_file1.write(f"[WARNING]: Row {index + 1} has invalid status {row['Status']}\n")
-                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n\n")
                 log_file.write("\n")
                 log_file1.write("\n")
         # Check if clock column is empty and FT is not empty or NaN
@@ -80,9 +80,9 @@ def check_csv_quality(csv_file):
                 log_file.write("\n###INVALID ENTRIES - Each Entry should be either clocked or FT###\n")
                 for index, row in invalid_clock_ft.iterrows():
                     log_file.write(f"[ERROR]: Row {index + 1} has empty clock and also empty FT value: {row['FeedthruPort']}\n")
-                    log_file.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file.write(f"Row {index + 1}: {row.tolist()}\n\n")
                     log_file1.write(f"[ERROR]: Row {index + 1} has empty clock and also empty FT value: {row['FeedthruPort']}\n")
-                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
+                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n\n")
                 log_file.write("\n")
                 log_file1.write("\n")
 
@@ -99,9 +99,9 @@ def check_csv_quality(csv_file):
                     log_file.write(f"\n###INVALID ENTRIES - Invalid entries for various field###\n### Allowed entries {legal_values_dict} ###\n\n")
                     for index, row in illegal_entries.iterrows():
                         log_file.write(f"[ERROR]: Row {index + 1} has Illegal value for column {col} : {row[col]}\n")
-                        log_file.write(f"Row {index + 1}: {row.tolist()}\n")
+                        log_file.write(f"Row {index + 1}: {row.tolist()}\n\n")
                         log_file1.write(f"[ERROR]: Row {index + 1} has Illegal value for column {col} : {row[col]} \n")
-                        log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
+                        log_file1.write(f"Row {index + 1}: {row.tolist()}\n\n")
                     log_file.write("\n")
                     log_file1.write("\n")
 
@@ -120,22 +120,21 @@ def check_csv_quality(csv_file):
             empty_in_col = df[df[col].fillna('').apply(lambda x: str(x).strip()) == '']
 
             if not empty_in_col.empty:
-                empty_fields_rows = pd.concat([empty_fields_rows, empty_in_col])
-
-            
-        if not empty_fields_rows.empty:
-            # Remove duplicate rows, since a row might have empty values in multiple columns
-            empty_fields_rows = empty_fields_rows.drop_duplicates()
-            with open("invalid_entries.log", "a") as log_file:
-                log_file1.write(f"\n###INVALID ENTRIES - Empty Required fields###\n### These columns are not checked {excluded_columns} ###\n")
-                log_file.write(f"\n###INVALID ENTRIES - Empty Required fields###\n### These columns are not checked {excluded_columns} ###\n")
-                for index, row in empty_fields_rows.iterrows():
-                    log_file.write(f"[ERROR]: Row {index + 1} has empty fields excluding the excluded columns.\n")
-                    log_file.write(f"Row {index + 1}: {row.tolist()}\n")
-                    log_file1.write(f"[ERROR]: Row {index + 1} has empty fields excluding the excluded columns.\n")
-                    log_file1.write(f"Row {index + 1}: {row.tolist()}\n")
-                log_file.write("\n")
-                log_file1.write("\n")
+                #empty_fields_rows = pd.concat([empty_fields_rows, empty_in_col])
+                #if not empty_fields_rows.empty:
+                # Remove duplicate rows, since a row might have empty values in multiple columns
+                empty_in_col = empty_in_col.drop_duplicates()
+                with open("invalid_entries.log", "a") as log_file:
+                    log_file1.write(f"\n###INVALID ENTRIES - Empty Required fields###\n### These columns are not checked {excluded_columns} ###\n")
+                    log_file.write(f"\n###INVALID ENTRIES - Empty Required fields###\n### These columns are not checked {excluded_columns} ###\n")
+                    for index, row in empty_in_col.iterrows():
+                        #log_file.write(f"[ERROR]: Row {index + 1} has empty fields excluding the excluded columns.\n")
+                        #log_file1.write(f"[ERROR]: Row {index + 1} has empty fields excluding the excluded columns.\n")
+                        #for col in check_columns:
+                        log_file.write(f"[ERROR]:Row {index + 1}: has empty field on \"{col}\": {row[col]}  \n{row.tolist()}\n\n")
+                        log_file1.write(f"[ERROR]:Row {index + 1}:  has empty field on \"{col}\": {row[col]}  \n{row.tolist()}\n\n")
+                    log_file.write("\n")
+                    log_file1.write("\n")
 
 
         clk1_count = df[df['RefClock'].astype(str) == 'default_clk'].shape[0]

@@ -24,7 +24,8 @@ def check_csv_quality(csv_file):
 
     with open("SpecCSV_Qual.log", "w") as log_file1:
         # Check for duplicates based on "Port" and "RefClock"
-        duplicates = df[df.duplicated(subset=['Port', 'RefClock'], keep=False)]
+        filtered_df = df[(df['FeedthruPort'].fillna('').astype(str).str.strip() == '') | (df['FeedthruPort'].fillna('').astype(str).str.strip() == 'NA')]
+        duplicates = filtered_df[filtered_df.duplicated(subset=['Port', 'RefClock'], keep=False)]
 
         # Filter out rows where FT is empty or NA
 

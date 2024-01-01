@@ -32,6 +32,11 @@ def check_csv_quality(csv_file):
         filtered_df = df[(df['FeedthruPort'].fillna('').astype(str).str.strip() != '') & (df['FeedthruPort'].fillna('').astype(str).str.strip() != 'NA')]
         duplicates1 = filtered_df[filtered_df.duplicated(subset=['Port', 'FeedthruPort'], keep=False)]
 
+        col1 = set(df['Port'])
+        col2 = set(df['FeedthruPort'].dropna())
+        #Find any entry in FT column which is not part of Port Column
+        missing_ent = col2 - col1
+
         # If duplicates exist, write them to a log file
         if not duplicates.empty:
             with open("duplicate_entries.log", "w") as log_file:
@@ -54,6 +59,16 @@ def check_csv_quality(csv_file):
                 log_file.write("\n")
                 log_file1.write("\n")
 
+        if missing_ent:
+            with open("duplicate_entries.log", "a") as log_file:
+                log_file1.write("\n### ROWS which have FT pin which do not have corresponding Port Entry###\n")
+                log_file.write("\n### ROWS which have FT pin which do not have corresponding Port Entry###\n")
+                for entry in missing_ent:
+                    log_file.write(f"\n {entry} has no entry in Port Field\n")
+                    log_file1.write(f"\n {entry} has no entry in Port Field\n")
+                log_file.write("\n")
+                log_file1.write("\n")
+            
 
         invalid_status = df[~df['Status'].fillna('').isin(['DE_REQ', 'STO_UPD', '', 'DEF', 'HEALER', 'CRIT_FRZ'])]
         if not invalid_status.empty:
@@ -88,8 +103,10 @@ def check_csv_quality(csv_file):
 
         legal_values_dict = {
             'Dir':  ['in', 'out'],
+            'RefClkEdge':  ['r', 'f'],
             'PortType': ['data', 'clock'],
             }
+        illegal_count = 0
 
         for col, legal_values in legal_values_dict.items():
             illegal_entries = df[~df[col].fillna('').isin(legal_values)]
@@ -104,6 +121,7 @@ def check_csv_quality(csv_file):
                         log_file1.write(f"Row {index + 1}: {row.tolist()}\n\n")
                     log_file.write("\n")
                     log_file1.write("\n")
+            illegal_count = illegal_count + illegal_entries.shape[0]
 
 
 
@@ -144,6 +162,7 @@ def check_csv_quality(csv_file):
         #log_file1.write(f"\n##############################################################\nChecked CSV file {csv_file}\n[ERROR_SUMMARY]  : {duplicates.shape[0]} duplicate rows  \n[ERROR_SUMMARY]  : {duplicates1.shape[0]} duplicate FT rows  \n[WARNING_SUMMARY]: {invalid_status.shape[0]} rows with invalid status \n[ERROR_SUMMARY]  : {invalid_clock_ft.shape[0]} invalid entries with no clock or FT\n[ERROR_SUMMARY]  : {empty_fields_rows.shape[0]} invalid entries with empty fields\n[INFO_SUMMARY]   : {clk1_count} rows have default_clk spec\n[INFO_SUMMARY]   : {clk2_count} rows have fscanclk_shift_pulsegen spec\n")
         log_file1.write(f"\n##############################################################\nChecked CSV file {csv_file}\n")
         log_file1.write(f"[ERROR_SUMMARY]  : {duplicates.shape[0]} duplicate rows  \n[ERROR_SUMMARY]  : {duplicates1.shape[0]} duplicate FT rows  \n[ERROR_SUMMARY]  : {invalid_clock_ft.shape[0]} invalid entries with no clock or FT\n[ERROR_SUMMARY]  : {empty_fields_rows.shape[0]} invalid entries with empty fields\n")
+        log_file1.write(f"[ERROR_SUMMARY]  : {len(missing_ent)} missing corresponding Port entries for FeedThruPort  \n[ERROR_SUMMARY]  : {illegal_count} entries with illegal entries  \n")
         log_file1.write(f"[WARNING_SUMMARY]: {invalid_status.shape[0]} rows with invalid status \n")
         log_file1.write(f"[INFO_SUMMARY]   : {clk1_count} rows have default_clk spec\n[INFO_SUMMARY]   : {clk2_count} rows have fscanclk_shift_pulsegen spec\n")
         log_file1.write(f"[INFO_SUMMARY]   : {DE_count} rows have DE_REQ Status\n[INFO_SUMMARY]   : {STO_count} rows have STO_UPD Status\n")
@@ -151,6 +170,7 @@ def check_csv_quality(csv_file):
     #print(f"\nChecked CSV file {csv_file}\n[ERROR_SUMMARY]  : {duplicates.shape[0]} duplicate rows  \n[ERROR_SUMMARY]  : {duplicates1.shape[0]} duplicate FT rows  \n[WARNING_SUMMARY]: {invalid_status.shape[0]} rows with invalid status \n[ERROR_SUMMARY]  : {invalid_clock_ft.shape[0]} invalid entries with no clock or FT\n[ERROR_SUMMARY]  : {empty_fields_rows.shape[0]} invalid entries with empty fields\n[INFO_SUMMARY]   : {clk1_count} rows have default_clk spec\n[INFO_SUMMARY]   : {clk2_count} rows have fscanclk_shift_pulsegen spec\n")
     print(f"\n##############################################################\nChecked CSV file {csv_file}\n")
     print(f"[ERROR_SUMMARY]  : {duplicates.shape[0]} duplicate rows  \n[ERROR_SUMMARY]  : {duplicates1.shape[0]} duplicate FT rows  \n[ERROR_SUMMARY]  : {invalid_clock_ft.shape[0]} invalid entries with no clock or FT\n[ERROR_SUMMARY]  : {empty_fields_rows.shape[0]} invalid entries with empty fields")
+    print(f"[ERROR_SUMMARY]  : {len(missing_ent)} missing corresponding Port entries for FeedThruPort  \n[ERROR_SUMMARY]  : {illegal_count} entries with illegal entries  \n")
     print(f"[WARNING_SUMMARY]: {invalid_status.shape[0]} rows with invalid status ")
     print(f"[INFO_SUMMARY]   : {clk1_count} rows have default_clk spec\n[INFO_SUMMARY]   : {clk2_count} rows have fscanclk_shift_pulsegen spec")
     print(f"[INFO_SUMMARY]   : {DE_count} rows have DE_REQ Status\n[INFO_SUMMARY]   : {STO_count} rows have STO_UPD Status\n")
@@ -165,4 +185,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     check_csv_quality(args.csv_file)
+
 

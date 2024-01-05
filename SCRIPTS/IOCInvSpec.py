@@ -44,6 +44,8 @@ golden_ft_df = pd.read_csv(gft)
 golden_ft_data = {}
 golden_clk_data = {}
 dio_data = {}
+#status_list = ['DE_REQ', 'STO_UPD', 'CRIT_FRZ']
+status_list = ['STO_UPD', 'CRIT_FRZ']
 #directory_path = '/nfs/site/disks/xpg_dmrhub_0158/pvijayak/IMH/SPEC/23WW44_2/conman_23WW44_2/spec/'
 
 for index, row in golden_ft_df.iterrows():
@@ -69,7 +71,7 @@ for index, row in golden_clk_df.iterrows():
 
 with open("IOCInv.log", "w") as log_file:
     for filename in os.listdir(directory_path):
-        if filename.endswith("_spec.scaled.func.nom.TT_100.tttt.csv"):
+        if filename.endswith("_spec.csv"):
             file_path = os.path.join(directory_path, filename)
             print(filename)
             log_file.write(f"Parsing {filename} \n")
@@ -86,11 +88,14 @@ with open("IOCInv.log", "w") as log_file:
                 direction = row.get('Dir')
                 clock = row.get('RefClock')
                 template = row.get('Module')
-                log_file.write(f"PV1: {port} , {ft} , {direction} , {clock} , {template} \n")
+                status = row.get('Status')
+                update = row.get('Update')
+                delay = row.get('Delay(ps)')
+                log_file.write(f"[INFO]: {port} , {ft} , {direction} , {clock} , {template} , {delay} , {status}\n")
 
 
-                if not pd.isna('Port') and not pd.isna('FeedthruPort') and ft != "NA":
-                    log_file.write(f"PV2: {port} , {ft} , {direction} , {clock} , {template} \n")
+                if not pd.isna('Port') and not pd.isna('FeedthruPort') and ft != "NA" and ft != "":
+                    log_file.write(f"[INFO] FT1: {port} , {ft} , {direction} , {delay} , {template} \n")
                     if direction == 'in':
                         in_port = port
                         out_port = ft
@@ -98,18 +103,31 @@ with open("IOCInv.log", "w") as log_file:
                     elif direction == 'out':
                         in_port = ft
                         out_port = port
+                        
                     ft_key = (template, in_port, out_port)
-                    if ft_key in golden_ft_data:
-                        need_update_df.at[index, 'Delay(ps)'] = golden_ft_data[ft_key]
-                        log_file.write(f"PV2.1: {port} , {ft} , {direction} , {clock} , {template} \n")
+                    if ft_key in golden_ft_data and status not in status_list and update != "FRZ":
+                        if float(golden_ft_data[ft_key]) != float(delay) :
+                            need_update_df.at[index, 'Delay(ps)'] = golden_ft_data[ft_key]
+                            if status == "DE_REQ":
+                                need_update_df.at[index, 'Status'] = "STO_UPD"
+                            log_file.write(f"[INFO] FT1.1: {port} , {ft} , {direction} , {delay} --> {golden_ft_data[ft_key]}, {template} , {status}\n")
+                            
+                    elif ft_key in golden_ft_data and status in status_list and update != "FRZ":
+                        #need_update_df.at[index, 'Delay(ps)'] = golden_ft_data[ft_key]
+                        log_file.write(f"[ERROR]FT 1.2 :This port was budgeted even though status is {status}: {port} , {ft} , {direction} ,current delay : {delay} Budgeted delay {golden_ft_data[ft_key]}, {template} \n")
                         
                 elif not pd.isna('Port') and not pd.isna('RefClock'):
-                    log_file.write(f"PV3: {port} , {ft} , {direction} , {clock} , {template} \n")
+                    log_file.write(f"[INFO] Flop1: {port} , {ft} , {direction} , {clock} , {delay} ,{template} \n")
                     clk_key = (template, port, clock)
-                    log_file.write(f"PV3.2: {clk_key} \n")
-                    if clk_key in golden_clk_data:
-                        need_update_df.at[index, 'Delay(ps)'] = golden_clk_data[clk_key]
-                        log_file.write(f"PV3.1: {port} , {ft} , {direction} , {clock} , {template} \n")
+                    #log_file.write(f"PV3.2: {clk_key} \n")
+                    if clk_key in golden_clk_data and status not in status_list and update != "FRZ":
+                        if float(golden_clk_data[clk_key]) != float(delay):
+                            need_update_df.at[index, 'Delay(ps)'] = golden_clk_data[clk_key]
+                            if status == "DE_REQ":
+                                need_update_df.at[index, 'Status'] = "STO_UPD"
+                            log_file.write(f"[INFO] Flop1.1: {port} , {ft} , {direction} , {clock} , {delay} --> {golden_clk_data[clk_key]} , {template} , {status}\n")
+                    elif clk_key in golden_clk_data and status in status_list and update != "FRZ":
+                        log_file.write(f"[ERROR] Flop1.2: This port was budgeted even though status is {status}: {port} , {ft} , {direction} , {clock} , Current delay : {delay} Budgeted Delay {golden_clk_data[clk_key]} , {template} \n")
 
                 else:
                     log_file.write(f"[ERROR]: {index} in {filename} has an issue neither sequential nor FT\n")

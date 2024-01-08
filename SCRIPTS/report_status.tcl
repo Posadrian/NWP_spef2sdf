@@ -2,7 +2,7 @@ set def_var [ get_app_var timing_report_unconstrained_paths]
 set timing_report_unconstrained_paths false
 echo "#TEMPLATE,INSTANCE,PORT,FTPort,SPEC_TIMING_SLACK,SPEC_CSV_DELAY,STATUS" > report_status.rpt
 
-foreach_in_collection ffcell [get_cells -hier * -filter "ref_name =~ ff_DE_REQ_*"] {
+foreach_in_collection ffcell [get_cells -hier * -filter "base_name =~ ff_DE_REQ_*"] {
 
     set status "DE_REQ_UNCONSTRAINED"
     set slack "INFINITY"
@@ -55,7 +55,7 @@ foreach_in_collection ffcell [get_cells -hier * -filter "ref_name =~ ff_DE_REQ_*
 }
 
 
-foreach_in_collection ffcell [get_cells -hier * -filter "ref_name =~ ff_STO_UPD_*"] {
+foreach_in_collection ffcell [get_cells -hier * -filter "base_name =~ ff_STO_UPD_*"] {
 
     set status "STO_UPD_UNCONSTRAINED"
     set slack "INFINITY"
@@ -107,7 +107,7 @@ foreach_in_collection ffcell [get_cells -hier * -filter "ref_name =~ ff_STO_UPD_
 }
 
 
-foreach_in_collection ftcell [get_cells -hier * -filter "ref_name =~ buf_STO_UPD_*"] {
+foreach_in_collection ftcell [get_cells -hier * -filter "base_name =~ buf_STO_UPD_*"] {
 
     set status "STO_UPD_UNCONSTRAINED"
     set slack "INFINITY"
@@ -142,7 +142,7 @@ foreach_in_collection ftcell [get_cells -hier * -filter "ref_name =~ buf_STO_UPD
 }
 
 
-foreach_in_collection ftcell [get_cells -hier * -filter "ref_name =~ buf_DE_REQ_*"] {
+foreach_in_collection ftcell [get_cells -hier * -filter "base_name =~ buf_DE_REQ_*"] {
 
     set status "DE_REQ_UNCONSTRAINED"
     set slack "INFINITY"

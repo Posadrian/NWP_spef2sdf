@@ -16,7 +16,7 @@ def remove_duplicates(input_filename, output_filename):
     for row in rows:
         if (row[9] == "" or row[9] == "NA"):
             # Assuming zero-based column indices - Clocked
-            key = (row[1], row[6])  # This is columns 2 and 6
+            key = (row[1], row[6], row[7])  # This is columns 2(port) and 6(clock) and 7(edge) 
         else :
             # FT
             key = (row[1],row[9])

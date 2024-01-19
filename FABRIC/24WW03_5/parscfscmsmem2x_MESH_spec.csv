@@ -1,0 +1,67 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+
+###########################################################################################################################################
+## The following 4 lines are spec for Tier2 and Tier3 signals ispecified as blanket spec for all buses including Tier0 and Tier1 signals. 
+## The later sections for Tier0 and Tier1 will override these numbers.
+## The output numbers include Clk->Q delay.
+## The Rx numbers are from VMESH spec in memcms. The Tx numbers are from HMESH spec im memcms.
+############################################################################################################################################
+parscfscmsmem2x,*mesh_rx_*,in,150,uclk_mem,r,30
+parscfscmsmem2x,*mesh_rx_*,out,150,uclk_mem,r
+parscfscmsmem2x,*mesh_tx_*,in,63,uclk_mem,r,30
+parscfscmsmem2x,*mesh_tx_*,out,83,uclk_mem,r
+
+###########################################################################################################################################
+####  Spec for Tier0 signals. The output numbers include Clk->Q delay.
+## The Rx numbers are from VMESH spec in memcms. The Tx numbers are from HMESH spec im memcms.
+###########################################################################################################################################
+parscfscmsmem2x,*mesh_rx_*Payload_Consumer_valid*,in,214,uclk_mem,r,30
+parscfscmsmem2x,*mesh_rx_*Payload_Consumer_for_me*,in,214,uclk_mem,r,30
+parscfscmsmem2x,*mesh_rx_*Link_Consumer_valid*,in,214,uclk_mem,r,30
+parscfscmsmem2x,*mesh_rx_*Link_Consumer_for_me*,in,214,uclk_mem,r,30
+
+parscfscmsmem2x,*mesh_tx_*Payload_Consumer_valid*,in,141,uclk_mem,r,30
+parscfscmsmem2x,*mesh_tx_*Payload_Consumer_for_me*,in,141,uclk_mem,r,30
+parscfscmsmem2x,*mesh_tx_*Link_Consumer_valid*,in,141,uclk_mem,r,30
+parscfscmsmem2x,*mesh_tx_*Link_Consumer_for_me*,in,141,uclk_mem,r,30
+###########################################################################################################################################
+####  Spec for Tier1 signals. The output numbers include Clk->Q delay.
+## The Rx numbers are from VMESH spec in memcms. The Tx numbers are from HMESH spec im memcms.
+###########################################################################################################################################
+
+
+parscfscmsmem2x,*mesh_tx_*_ad_*Payload_Consumer_next_leg_valid*,in,114,uclk_mem,r,30
+parscfscmsmem2x,*mesh_tx_*_ad_*Payload_Consumer_reserve_req*,in,114,uclk_mem,r,30
+parscfscmsmem2x,*mesh_tx_*_ad_*Payload_Consumer_this_leg_txmesh_id*,in,114,uclk_mem,r,30
+
+parscfscmsmem2x,*mesh_tx_*_ak_*Payload_Consumer_next_leg_valid*,in,114,uclk_mem,r,30
+parscfscmsmem2x,*mesh_tx_*_ak_*Payload_Consumer_this_leg_txmesh_id*,in,114,uclk_mem,r,30
+
+parscfscmsmem2x,*mesh_tx_*_akc_*Payload_Consumer_next_leg_valid*,in,114,uclk_mem,r,30
+parscfscmsmem2x,*mesh_tx_*_akc_*Payload_Consumer_this_leg_txmesh_id*,in,114,uclk_mem,r,30
+
+parscfscmsmem2x,*mesh_tx_*_bl_*Payload_Consumer_next_leg_valid*,in,114,uclk_mem,r,30
+parscfscmsmem2x,*mesh_tx_*_bl_*Payload_Consumer_this_leg_txmesh_id*,in,114,uclk_mem,r,30
+
+parscfscmsmem2x,*mesh_tx_*_ll_cr_*Link_Consumer_dst_txmesh_id*,in,114,uclk_mem,r,30
+
+parscfscmsmem2x,*mesh_rx_*_ad_*Payload_Consumer_next_leg_valid*,in,174,uclk_mem,r,30
+parscfscmsmem2x,*mesh_rx_*_ad_*Payload_Consumer_this_leg_rxmesh_id*,in,174,uclk_mem,r,30
+
+parscfscmsmem2x,*mesh_rx_*_ak_*Payload_Consumer_next_leg_valid*,in,174,uclk_mem,r,30
+parscfscmsmem2x,*mesh_rx_*_ak_*Payload_Consumer_this_leg_rxmesh_id*,in,174,uclk_mem,r,30
+
+parscfscmsmem2x,*mesh_rx_*_akc_*Payload_Consumer_next_leg_valid*,in,174,uclk_mem,r,30
+parscfscmsmem2x,*mesh_rx_*_akc_*Payload_Consumer_this_leg_rxmesh_id*,in,174,uclk_mem,r,30
+
+parscfscmsmem2x,*mesh_rx_*_bl_*Payload_Consumer_next_leg_valid*,in,174,uclk_mem,r,30
+parscfscmsmem2x,*mesh_rx_*_bl_*Payload_Consumer_this_leg_rxmesh_id*,in,174,uclk_mem,r,30
+
+parscfscmsmem2x,*mesh_rx_*_ll_cr_*Link_Consumer_dst_rxmesh_id*,in,174,uclk_mem,r,30
+
+
+#Tier2 for future
+#parscfscmsmem2x,*mesh_tx_*Payload_Consumer_dstport*,in,114,uclk_mem,r,30
+#parscfscmsmem2x,*mesh_tx_*Payload_Consumer_reserve_token*,in,114,uclk_mem,r,30
+#parscfscmsmem2x,*mesh_tx_*Payload_Consumer_this_leg_rxmesh_id*,in,114,uclk_mem,r,30
+

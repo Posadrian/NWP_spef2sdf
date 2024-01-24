@@ -19,4 +19,5 @@ while [ -L "$SOURCE" ]; do # resolve $SOURCE until the file is no longer a symli
 done
 DIR=$( cd -P "$( dirname "$SOURCE" )" >/dev/null 2>&1 && pwd )
 echo "dir of script is $DIR"
-/usr/intel/bin/python3.7.4 $DIR/speccsv2sdfandnetlist.cpython-37.pyc $a
+#/usr/intel/bin/python3.7.4 $DIR/speccsv2sdfandnetlist.cpython-37.pyc $a
+/usr/intel/bin/python3.6.3a $DIR/speccsv2sdfandnetlist.cpython-36.pyc $a

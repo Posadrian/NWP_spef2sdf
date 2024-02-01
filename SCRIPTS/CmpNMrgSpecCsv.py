@@ -8,6 +8,7 @@ import pandas as pd
 import math
 import numpy as np
 import argparse
+import os
 
 def write_difference_to_log(name, col, golden_val, new_val, status, approved_log_file, unapproved_log_file, log_file):
     message = f"Name: {name}, Column: {col} - Golden: {golden_val}, New: {new_val}\n"
@@ -102,7 +103,7 @@ def compare_and_output(golden_file, new_file):
     compare_csvs(golden_df, new_df)
 
     # Concantenate the golden and only new
-    mrgfn = golden_file+"_merged"
+    mrgfn = os.path.basename(golden_file)+"_merged"
     if rm_gld :
         print (f"Removing golden only entry : {rm_gld}")
         golden_not = golden_df[golden_df['Port'].isin(new_df['Port'])]

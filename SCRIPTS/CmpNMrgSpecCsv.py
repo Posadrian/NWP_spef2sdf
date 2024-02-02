@@ -71,6 +71,7 @@ def update_delay_column(golden_upd_df, new_df):
                         # Update the 'Delay(ps)' and 'Comment' values
                         #print(f"FT : {port_val} : {new_row['Delay(ps)']} : {golden_row.name}")
                         golden_upd_df.at[golden_row.name, 'Delay(ps)'] = new_row['Delay(ps)']
+                        golden_upd_df.at[golden_row.name, 'Status'] = "DE_REQ"
                         golden_upd_df.at[golden_row.name, 'Comment'] = str(golden_upd_df.at[golden_row.name, 'Comment']) + ";updated"
 
 
@@ -93,6 +94,7 @@ def update_delay_column(golden_upd_df, new_df):
                     #print(f"NFT : {port_val} : {new_row['Delay(ps)']} : {golden_row.name} : {golden_row['FeedthruPort']} : {golden_upd_df.at[golden_row.name, 'FeedthruPort']}")
                     golden_upd_df.at[golden_row.name, 'Delay(ps)'] = new_row['Delay(ps)']
                     golden_upd_df.at[golden_row.name, 'Comment'] = str(golden_upd_df.at[golden_row.name, 'Comment']) + ";updated"
+                    golden_upd_df.at[golden_row.name, 'Status'] = "DE_REQ"
 
         
 

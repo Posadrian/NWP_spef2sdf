@@ -82,7 +82,7 @@ def update_delay_column(golden_upd_df, new_df):
             continue
         if (((golden_upd_df['Port'] == port_val[0]) & (golden_upd_df['RefClock'] == port_val[1]) & (golden_upd_df['RefClkEdge'] == port_val[2])).any()):
             golden_group = golden_upd_df[(golden_upd_df['Port'] == port_val[0]) & (golden_upd_df['RefClock'] == port_val[1]) & (golden_upd_df['RefClkEdge'] == port_val[2]) & ((golden_upd_df['FeedthruPort'] == "") | (golden_upd_df['FeedthruPort'] == "NA") | (golden_upd_df['FeedthruPort'].isna()))]
-            print(f"NFT1 : {port_val} : {new_row['Delay(ps)']}")
+            #print(f"NFT1 : {port_val} : {new_row['Delay(ps)']}")
 
             for _, new_row in new_group.iterrows():
                 for _, golden_row in golden_group.iterrows():

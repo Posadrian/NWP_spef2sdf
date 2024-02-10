@@ -1,0 +1,13 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+parscfubruiodatatype1,ubr_uio_type1_data_ubr_type1_hiop_l0_ufi_*,in,160,uclk_io,r,30
+parscfubruiodatatype1,ubr_uio_type1_data_ubr_type1_hiop_l0_ufi_*,out,200,uclk_io,r,NA
+parscfubruiodatatype1,ubr_uio_type1_data_ubr_type1_iommu_l0_ufi_*,in,160,uclk_io,r,30
+parscfubruiodatatype1,ubr_uio_type1_data_ubr_type1_iommu_l0_ufi_*,out,200,uclk_io,r,NA
+parscfubruiodatatype1,ubr_uio_type1_data_ubr_ufi_agent*_a2f_global_A2F_*,in,160,uclk_io,r,30
+parscfubruiodatatype1,ubr_uio_type1_data_ubr_ufi_agent*_f2a_global_F2A_*,out,200,uclk_io,r,NA
+parscfubruiodatatype1,ubr_uio_type1_data_ubr_ufi_agent*_layer*_a2f_data_A2F_data_*,in,160,uclk_io,r,30
+parscfubruiodatatype1,ubr_uio_type1_data_ubr_ufi_agent*_layer*_f2a_data_F2A_data_*,in,160,uclk_io,r,30
+parscfubruiodatatype1,ubr_uio_type1_rpt0_ufi_add_lnk_*,in,145,uclk_io,r,30
+parscfubruiodatatype1,ubr_uio_type1_data_ubr_ufi_agent*_layer*_f2a_data_F2A_data_*,out,200,uclk_io,r,NA
+parscfubruiodatatype1,ubr_uio_type1_data_ubr_ufi_agent*_layer*_a2f_data_A2F_data_*,out,200,uclk_io,r,NA
+parscfubruiodatatype1,ubr_uio_type1_data_ubr_ufi_agent*_f2a_global_F2A_global_*,out,200,uclk_io,r,NA

@@ -36,7 +36,9 @@ if output_path is None:
 
 
 # Step 2: Read the CSV files into Pandas DataFrames
-update_df = pd.read_csv(file1_path, na_values=[], keep_default_na=False)
+df = pd.read_csv(file1_path, na_values=[], keep_default_na=False)
+update_df = df[(df['FeedthruPort'].fillna('').astype(str).str.strip() == '') | (df['FeedthruPort'].fillna('').astype(str).str.strip() == 'NA')]
+
 golden_df = pd.read_csv(golden1_path)
 #print("Golden.csv columns:", golden_df.columns)
 #print("Update.csv columns:", update_df.columns)

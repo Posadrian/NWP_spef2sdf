@@ -149,7 +149,7 @@ def main():
     logging.info("Reading input files success and passed checks.")
     
     ## Creating output
-    out_df = pd.DataFrame(columns = ['Spec Type','Mode','Template','Dir','Pin','Clock','Edge','Spec','Ext Lat',
+    out_df = pd.DataFrame(columns = ['#Spec Type','Mode','Template','Dir','Pin','Clock','Edge','Spec','Ext Lat',
                                      'Ext Lat Target','Int Lat','Int Lat Target','DP','Manual Adj','Input Driver',
                                      'Output Load','Cycles','OnlyPortMCP'])
     ## setup latency dataframe by reindexing, to allow finding by clock name
@@ -163,7 +163,7 @@ def main():
         if idx % progress_count == 0: # simple progress tracker 10%-ish
             logging.info(f"Progress: {idx}/{len(spec_in_df)} from spec file.")
         row = {
-            'Spec Type': 'F',
+            '#Spec Type': 'F',
             'Mode': 'CLK+DATA',
             'Template': in_row['Module'],
             'Dir': 'in' if in_row['Dir'] == 'out' else 'out',

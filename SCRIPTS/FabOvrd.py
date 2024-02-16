@@ -111,6 +111,7 @@ with open("FabOvrd.log", "w") as logfile:
                 update_df.at[index, 'Delay(ps)'] = round(best_match, 2)
                 update_df.at[index, 'RefClock'] = clk
                 update_df.at[index, 'RefClockPin'] = clk
+                update_df.at[index, 'RefClkEdge'] = "r"
                 if tag is not None:
                     update_df.at[index, 'Status'] = tag
 

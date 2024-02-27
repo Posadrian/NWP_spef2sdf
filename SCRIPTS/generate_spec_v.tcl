@@ -34,7 +34,7 @@ foreach file [glob -directory $golden_spec *] {
         }
 
         # Call the external command
-        set command "/nfs/site/disks/xpg_dmrhub_0156/git/spec2sdf_public/SCRIPTS/speccsv2sdfandnetlist.py $full_path --buf_template g1mbfn000pb3d48x5 --default_na_delay 100.11 --no_exit_line"
+        set command "/nfs/site/disks/xpg_dmrhub_0156/git/spec2sdf_public/SCRIPTS/speccsv2sdfandnetlist.py $full_path --buf_template g1mbfn000pb3d48x5 --default_na_delay 100.11 --no_exit_line --support_empty_speccsv"
         puts "Executing: $command"
         eval exec $command
 

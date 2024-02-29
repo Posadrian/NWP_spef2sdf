@@ -12,12 +12,12 @@ import argparse
 
 args = argparse.ArgumentParser(
         prog = 'FabOvrd.py',
-        description = 'Inverting IOC spec ')
+        description = 'Fabric override script ')
 #args.add_argument('-dioc', '--vrf_csv', action='store')
-args.add_argument('-gcsv', action='store' , type=str , help = 'required input : golden clock override')
-args.add_argument('-ispec' , action='store' , type=str , help = 'required input : golden ft override')
-args.add_argument('-tag' , action='store' , type=str , help = 'required input : spec csv input directory')
-args.add_argument('-ospec' , action='store' , type=str , help = 'required input : spec csv input directory')
+args.add_argument('-gcsv', action='store' , type=str , help = 'required input : golden fab  override')
+args.add_argument('-ispec' , action='store' , type=str , help = 'required input : input csv')
+args.add_argument('-tag' , action='store' , type=str , help = 'required input : tag to be used')
+args.add_argument('-ospec' , action='store' , type=str , help = 'optional input : output file name, if not specified it is output_file.csv')
 
 
 
@@ -36,8 +36,8 @@ if output_path is None:
 
 
 # Step 2: Read the CSV files into Pandas DataFrames
-df = pd.read_csv(file1_path, na_values=[], keep_default_na=False)
-update_df = df[(df['FeedthruPort'].fillna('').astype(str).str.strip() == '') | (df['FeedthruPort'].fillna('').astype(str).str.strip() == 'NA')]
+update_df = pd.read_csv(file1_path, na_values=[], keep_default_na=False)
+#update_df = df[(df['FeedthruPort'].fillna('').astype(str).str.strip() == '') | (df['FeedthruPort'].fillna('').astype(str).str.strip() == 'NA')]
 
 golden_df = pd.read_csv(golden1_path)
 #print("Golden.csv columns:", golden_df.columns)
@@ -53,7 +53,7 @@ with open("FabOvrd.log", "w") as logfile:
     # Step 3: Compile regular expressions for port patterns in golden_df
     #compiled_patterns = [(re.compile('.*' + str(pattern)), row) for pattern, row in zip(golden_df['Port-Regex'], golden_df.itertuples(index=False))]
     for index, row in golden_df.iterrows():
-        if not str(row).strip() or str(row).startswith("#"):
+        if not str(row).strip() or str(row).startswith("#") or str(row['Port-Regex']) == "nan":
             continue
         port_regex = row['Port-Regex']
         #print (port_regex)
@@ -71,6 +71,8 @@ with open("FabOvrd.log", "w") as logfile:
         #if not str(row).strip() or str(row).startswith("#"):
             #logfile.write(f"[INFO]:SKIPPED LINE:SPEC:{row}\n\n")
             #continue
+        if (str(row['FeedthruPort']) != "" and str(row['FeedthruPort']) != "NA"):
+            continue
 
         port = row['Port']
         ref_clock = row['RefClock']

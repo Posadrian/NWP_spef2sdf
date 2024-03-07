@@ -21,6 +21,7 @@ def remove_duplicates(input_filename, output_filename):
         key2 = ""
         key_to_check = ""
         port = row[1]
+        isft = 0
         
         if (row[9] == "" or row[9] == "NA"):
             # Assuming zero-based column indices - Clocked
@@ -39,11 +40,13 @@ def remove_duplicates(input_filename, output_filename):
         else :
             # FT
             key = (row[1],row[9])
+            isft = 1
             
         # If the key is not in the dictionary or the current row's column 5 value is larger, update the dictionary
         if key not in best_rows or float(row[5]) > float(best_rows[key][5]):  # float is used assuming column 5 is numeric
             best_rows[key] = row
-            port_rows[port] = row
+            if (isft == 0 ):
+                port_rows[port] = row
             if key1 in best_rows:
                 val = best_rows.pop(key1)
                 port_rows.pop(port)

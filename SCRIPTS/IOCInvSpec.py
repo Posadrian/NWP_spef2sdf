@@ -53,19 +53,19 @@ for index, row in golden_ft_df.iterrows():
     new_value = row['SpecDelay']
     current_value = row['SpecDelay']
     if key in golden_ft_data:
-        # If the key exists, pick the greater value
+        # If the key exists, pick the lowest delay value
         current_value = golden_ft_data[key]
-    golden_ft_data[key] = max(current_value, new_value)
+    golden_ft_data[key] = min(current_value, new_value)
 
 
 for index, row in golden_clk_df.iterrows():
-    key1 = (row['Template'],row['Port'],row['Clock'])
+    key1 = (row['Template'],row['Port'],row['Clock'],row['Edge'])
     new_value = row['SpecDelay']
     current_value = row['SpecDelay']
     if key1 in golden_clk_data:
-        # If the key exists, pick the greater value
+        # If the key exists, pick the lowest delay value
         current_value = golden_clk_data[key1]
-    golden_clk_data[key1] = max(current_value, new_value)
+    golden_clk_data[key1] = min(current_value, new_value)
 
 
 
@@ -87,11 +87,12 @@ with open("IOCInv.log", "w") as log_file:
                 ft = row.get('FeedthruPort')
                 direction = row.get('Dir')
                 clock = row.get('RefClock')
+                edge = row.get('RefClkEdge')
                 template = row.get('Module')
                 status = row.get('Status')
                 update = row.get('Update')
                 delay = row.get('Delay(ps)')
-                log_file.write(f"[INFO]: {port} , {ft} , {direction} , {clock} , {template} , {delay} , {status}\n")
+                log_file.write(f"[INFO]: {port} , {ft} , {direction} , {clock} , {edge} ,{template} , {delay} , {status}\n")
 
 
                 if not pd.isna('Port') and not pd.isna('FeedthruPort') and ft != "NA" and ft != "":
@@ -117,10 +118,11 @@ with open("IOCInv.log", "w") as log_file:
                         log_file.write(f"[ERROR]FT 1.2 :This port was budgeted even though status is {status}: {port} , {ft} , {direction} ,current delay : {delay} Budgeted delay {golden_ft_data[ft_key]}, {template} \n")
                         
                 elif not pd.isna('Port') and not pd.isna('RefClock'):
-                    log_file.write(f"[INFO] Flop1: {port} , {ft} , {direction} , {clock} , {delay} ,{template} \n")
-                    clk_key = (template, port, clock)
+                    log_file.write(f"[INFO] Flop1: {port} , {ft} , {direction} , {clock} , {edge} , {delay} ,{template} \n")
+                    clk_key = (template, port, clock, edge)
                     #log_file.write(f"PV3.2: {clk_key} \n")
                     if clk_key in golden_clk_data and status not in status_list and update != "FRZ":
+                        log_file.write(f"[INFO] Flop1.1: {port} , {ft} , {direction} , {clock} , {edge} , {delay}:{golden_clk_data[clk_key]} ,{template} \n")
                         if float(golden_clk_data[clk_key]) != float(delay):
                             need_update_df.at[index, 'Delay(ps)'] = golden_clk_data[clk_key]
                             if status == "DE_REQ":

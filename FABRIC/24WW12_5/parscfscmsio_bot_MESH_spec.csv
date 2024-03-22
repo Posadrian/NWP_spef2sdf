@@ -1,0 +1,74 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+
+###########################################################################################################################################
+## The following 4 lines are spec for Tier2 and Tier3 signals ispecified as blanket spec for all buses including Tier0 and Tier1 signals. 
+## The later sections for Tier0 and Tier1 will override these numbers.
+## The output numbers include Clk->Q delay.
+############################################################################################################################################
+parscfscmsio_bot,*mesh_rx_*,in,115,uclk_io,r,30
+parscfscmsio_bot,*mesh_rx_*,out,130,uclk_io,r
+parscfscmsio_bot,*mesh_tx_*,in,115,uclk_io,r,30
+parscfscmsio_bot,*mesh_tx_*,out,130,uclk_io,r
+
+###########################################################################################################################################
+####  Spec for Tier0 signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+### IO spec to loosen by 35ps on inputs and tighten by 35ps on outputs as discussed during the sync ww10
+## parscfscmsio_bot,*mesh_*x_*Payload_Consumer_valid*,in,195,uclk_io,r,30
+## parscfscmsio_bot,*mesh_*x_*Payload_Consumer_for_me*,in,195,uclk_io,r,30
+## parscfscmsio_bot,*mesh_*x_*Link_Consumer_valid*,in,195,uclk_io,r,30
+## parscfscmsio_bot,*mesh_*x_*Link_Consumer_for_me*,in,195,uclk_io,r,30
+
+## parscfscmsio_bot,*mesh_*x_*Payload_Producer_valid*,out,105,uclk_io,r
+## parscfscmsio_bot,*mesh_*x_*Payload_Producer_for_me*,out,105,uclk_io,r
+## parscfscmsio_bot,*mesh_*x_*Link_Producer_valid*,out,105,uclk_io,r
+## parscfscmsio_bot,*mesh_*x_*Link_Producer_for_me*,out,105,uclk_io,r
+
+
+parscfscmsio_bot,*mesh_*x_*Payload_Consumer_valid*,in,230,uclk_io,r,30
+parscfscmsio_bot,*mesh_*x_*Payload_Consumer_for_me*,in,230,uclk_io,r,30
+parscfscmsio_bot,*mesh_*x_*Link_Consumer_valid*,in,230,uclk_io,r,30
+parscfscmsio_bot,*mesh_*x_*Link_Consumer_for_me*,in,230,uclk_io,r,30
+
+parscfscmsio_bot,*mesh_*x_*Payload_Producer_valid*,out,70,uclk_io,r
+parscfscmsio_bot,*mesh_*x_*Payload_Producer_for_me*,out,70,uclk_io,r
+parscfscmsio_bot,*mesh_*x_*Link_Producer_valid*,out,70,uclk_io,r
+parscfscmsio_bot,*mesh_*x_*Link_Producer_for_me*,out,70,uclk_io,r
+
+
+
+###########################################################################################################################################
+####  Spec for Tier1 signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+
+## parscfscmsio_bot,*mesh_*x_*Payload_Consumer_dstport*,in,171,uclk_io,r,30
+parscfscmsio_bot,*mesh_*x_*Payload_Consumer_next_leg_valid*,in,171,uclk_io,r,30
+## parscfscmsio_bot,*mesh_*x_*Payload_Consumer_reserve_req*,in,171,uclk_io,r,30
+parscfscmsio_bot,*mesh_*x_*ad*Payload_Consumer_reserve_req*,in,171,uclk_io,r,30
+parscfscmsio_bot,*mesh_*x_*ak*Payload_Consumer_reserve_req*,in,171,uclk_io,r,30
+parscfscmsio_bot,*mesh_*x_*iv_go*Payload_Consumer_reserve_req*,in,171,uclk_io,r,30
+parscfscmsio_bot,*mesh_*x_*Payload_Consumer_reserve_token*,in,171,uclk_io,r,30
+parscfscmsio_bot,*mesh_*x_*Payload_Consumer_this_leg_rxmesh_id*,in,171,uclk_io,r,30
+parscfscmsio_bot,*mesh_*x_*Payload_Consumer_this_leg_txmesh_id*,in,171,uclk_io,r,30
+parscfscmsio_bot,*mesh_*x_*Link_Consumer_dst_*xmesh_id*,in,171,uclk_io,r,30
+parscfscmsio_bot,*mesh_*x_*Mesh__Globals_Consumer_fatal,in,171,uclk_io,r,30
+parscfscmsio_bot,*mesh_*x_*Mesh__Globals_Consumer_viral,in,171,uclk_io,r,30
+parscfscmsio_bot,*mesh_rx_*Mesh_VN0_Consumer_VN0,in,171,uclk_io,r,30
+parscfscmsio_bot,*mesh_rx_*Mesh__VN0_Consumer_VN0,in,171,uclk_io,r,30
+
+
+## parscfscmsio_bot,*mesh_*x_*Payload_Producer_dstport*,out,114,uclk_io,r
+parscfscmsio_bot,*mesh_*x_*Payload_Producer_next_leg_valid*,out,114,uclk_io,r
+## parscfscmsio_bot,*mesh_*x_*Payload_Producer_reserve_req*,out,114,uclk_io,r
+parscfscmsio_bot,*mesh_*x_*ad*Payload_Producer_reserve_req*,out,114,uclk_io,r
+parscfscmsio_bot,*mesh_*x_*ak*Payload_Producer_reserve_req*,out,114,uclk_io,r
+parscfscmsio_bot,*mesh_*x_*iv_go*Payload_Producer_reserve_req*,out,114,uclk_io,r
+parscfscmsio_bot,*mesh_*x_*Payload_Producer_reserve_token*,out,114,uclk_io,r
+parscfscmsio_bot,*mesh_*x_*Payload_Producer_this_leg_rxmesh_id*,out,114,uclk_io,r
+parscfscmsio_bot,*mesh_*x_*Payload_Producer_this_leg_txmesh_id*,out,114,uclk_io,r
+parscfscmsio_bot,*mesh_*x_*Link_Producer_dst_*xmesh_id*,out,114,uclk_io,r
+parscfscmsio_bot,*mesh_*x_*Mesh__Globals_Producer_fatal,in,114,uclk_io,r
+parscfscmsio_bot,*mesh_*x_*Mesh__Globals_Producer_viral,in,114,uclk_io,r
+parscfscmsio_bot,*mesh_rx_*Mesh_VN0_Producer_VN0,in,114,uclk_io,r
+parscfscmsio_bot,*mesh_rx_*Mesh__VN0_Producer_VN0,in,114,uclk_io,r
+

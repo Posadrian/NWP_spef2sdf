@@ -8,10 +8,11 @@ import numpy as np
 import logging
 import sys
 from pathlib import Path
-
+import copy
+import os
 # ------------------------------------------------------------------------------------
 # Author:  eilleenz
-# Date  :  1/8/2024
+# Update:  3/19/2024
 # Desc  :  Takes in spec, template, and latency information and generates xlsx.
 #
 # Notes : Example run command:
@@ -36,19 +37,31 @@ from pathlib import Path
 # ------------------------------------------------------------------------------------
 
 
-def setup_logging(log_file=None):
-    # Create logging handler if there's a log file, otherwise just console
-    logging.basicConfig(
-        level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
-    )
-    # If log_file is provided, add a FileHandler to save logs to a file
-    if log_file:
-        file_handler = logging.FileHandler(log_file)
-        file_handler.setFormatter(
-            logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
-        )
-        logging.getLogger().addHandler(file_handler)
+def setup_logging(name, log_file):
+    # Create a logger with the specified name
+    logger = logging.getLogger(name)
+    logger.setLevel(logging.DEBUG)  # Set the overall logging level to DEBUG
 
+    # Create a console handler with INFO level
+    console_handler = logging.StreamHandler()
+    console_handler.setLevel(logging.INFO)
+
+    # Create a file handler with INFO and DEBUG level
+    file_handler = logging.FileHandler(log_file)
+    file_handler.setLevel(logging.DEBUG)
+
+    # Create a formatter and set it for both handlers
+    formatter = logging.Formatter(
+        "%(asctime)s - %(levelname)s - %(message)s", datefmt="%Y-%m-%d %H:%M:%S"
+    )
+    console_handler.setFormatter(formatter)
+    file_handler.setFormatter(formatter)
+
+    # Add the handlers to the logger
+    logger.addHandler(console_handler)
+    logger.addHandler(file_handler)
+
+    return logger
 
 def is_valid_csv_path(file_path):
     # Convert the given path to a Path object
@@ -128,7 +141,15 @@ def main():
     output_filename = args.output_filename
 
     output_path = Path(output_filename)
-    setup_logging(output_path.with_suffix(".log"))
+    # Extract the directory path from the given output path
+    directory = os.path.dirname(output_path)
+
+    # Create the directory path if it doesn't exist
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+
+    logger_name = "custom_logger"
+    custom_logger = setup_logging(logger_name, output_path.with_suffix(".txt"))
 
     input_files = [latency_csv, inst_mapping_csv, spec_csv]
     # Check that input files exist and is csv
@@ -140,7 +161,7 @@ def main():
         sys.exit()
 
     ## Reading in files
-    logging.info("Reading provided input files.")
+    custom_logger.info("Reading provided input files.")
     try:
         inst_mapping_df = pd.read_csv(inst_mapping_csv, engine="python")
         latency_df = pd.read_csv(
@@ -148,20 +169,20 @@ def main():
         )
         spec_in_df = pd.read_csv(spec_csv, engine="python")
     except Exception as e:
-        logging.error(f"There was an error reading in the provided files. Err: {e}")
+        custom_logger.error(f"There was an error reading in the provided files. Err: {e}")
         sys.exit()
 
     # Check that spec file has these columns: Module, Dir, RefClock, RefClkEdge
     spec_req_cols = set(["Module", "Dir", "RefClock", "RefClkEdge"])
     if not spec_req_cols.issubset(set(spec_in_df.columns)):
-        logging.error(
+        custom_logger.error(
             f"Script requires all these columns in the spec file: {spec_req_cols}"
         )
         sys.exit()
     # Check that latency file has these columns: 'clk_name', 'latency'
     latency_req_cols = set(["clk_name", "latency"])
     if not latency_req_cols.issubset(set(latency_df.columns)):
-        logging.error(
+        custom_logger.error(
             f"Script requires these columns in the latency file: {latency_req_cols}"
         )
         sys.exit()
@@ -170,10 +191,10 @@ def main():
     available_latency_clks = list(latency_df["clk_name"])
 
     if not len(available_latency_clks) == len(set(available_latency_clks)):
-        logging.error("The provided latency file needs to have unique clock names.")
+        custom_logger.error("The provided latency file needs to have unique clock names.")
         sys.exit()
 
-    logging.info("Reading input files success and passed checks.")
+    custom_logger.info("Reading input files success and passed checks.")
 
     ## Creating output
     out_df = pd.DataFrame(
@@ -207,7 +228,7 @@ def main():
     ## looping through (slow...)
     for idx, in_row in spec_in_df.iterrows():
         if idx % progress_count == 0:  # simple progress tracker 10%-ish
-            logging.info(f"Progress: {idx}/{len(spec_in_df)} from spec file.")
+            custom_logger.info(f"Progress: {idx}/{len(spec_in_df)} from spec file.")
         row = {
             "#Spec Type": "F",
             "Mode": "CLK+DATA",
@@ -246,20 +267,42 @@ def main():
             for col in out_df.columns:
                 if col not in row:
                     row[col] = np.nan
-        rows.append(row)
+            rows.append(copy.deepcopy(row))
     out_df = pd.DataFrame(rows)
+    desired_order = [
+            "#Spec Type",
+            "Mode",
+            "Template",
+            "Dir",
+            "Pin",
+            "Clock",
+            "Edge",
+            "Spec",
+            "Ext Lat",
+            "Ext Lat Target",
+            "Int Lat",
+            "Int Lat Target",
+            "DP",
+            "Manual Adj",
+            "Input Driver",
+            "Output Load",
+            "Cycles",
+            "OnlyPortMCP",
+        ]
+    out_df = out_df.reindex(columns=desired_order)
+
 
     # Export to excel
     out_df.to_csv(output_path, index=False)
     s = "\n".join(missing_refclks)
-    logging.info(
+    custom_logger.info(
         f"These RefClocks were not found in the latency file and 0 was used for the latency: \n{s}"
     )
-    logging.info(
+    custom_logger.info(
         f"Finished writing {len(out_df)} lines to file: {output_path.resolve()}"
     )
-    logging.info(
-        f"Wrote logs & the missing refclks to file: {output_path.with_suffix('.log')}"
+    custom_logger.info(
+        f"Wrote logs & the missing refclks to file: {output_path.with_suffix('.txt')}"
     )
 
 

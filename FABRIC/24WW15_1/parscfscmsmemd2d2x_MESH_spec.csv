@@ -1,0 +1,96 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+
+###########################################################################################################################################
+## The following 4 lines are spec for Tier2 and Tier3 signals ispecified as blanket spec for all buses including Tier0 and Tier1 signals. 
+## The later sections for Tier0 and Tier1 will override these numbers.
+## The output numbers include Clk->Q delay.
+## The Rx numbers are from VMESH spec in memcms. The Tx numbers are from HMESH spec im memcms.
+############################################################################################################################################
+parscfscmsmemd2d2x,*mesh_rx_*,in,140,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*,out,136,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_tx_*,in,63,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_tx_*,out,69,uclk_mem,r
+
+###########################################################################################################################################
+####  Spec for Tier0 signals. The output numbers include Clk->Q delay.
+## The Rx numbers are from VMESH spec in memcms. The Tx numbers are from HMESH spec im memcms.
+## 3/6/24:  IO spec to loosen by 35ps on inputs and tighten by 35ps on outputs as discussed during the sync
+###########################################################################################################################################
+parscfscmsmemd2d2x,*mesh_rx_*Link_Consumer_for_me*,in,249,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*Link_Consumer_valid*,in,249,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*Payload_Consumer_for_me*,in,249,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*Payload_Consumer_valid*,in,249,uclk_mem,r,30
+
+parscfscmsmemd2d2x,*mesh_rx_*out*Link_Producer_for_me*,out,74,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*out*Link_Producer_valid*,out,74,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*out*Payload_Producer_for_me*,out,74,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*out*Payload_Producer_valid*,out,74,uclk_mem,r
+
+parscfscmsmemd2d2x,*mesh_tx_*Link_Consumer_for_me*,in,176,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_tx_*Link_Consumer_valid*,in,176,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_tx_*Payload_Consumer_for_me*,in,176,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_tx_*Payload_Consumer_valid*,in,176,uclk_mem,r,30
+
+parscfscmsmemd2d2x,*mesh_tx_*out*Link_Producer_for_me*,out,26,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_tx_*out*Link_Producer_valid*,out,26,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_tx_*out*Payload_Producer_for_me*,out,26,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_tx_*out*Payload_Producer_valid*,out,26,uclk_mem,r
+
+###########################################################################################################################################
+####  Spec for Tier1 signals. The output numbers include Clk->Q delay.
+## The Rx numbers are from VMESH spec in memcms. The Tx numbers are from HMESH spec im memcms.
+###########################################################################################################################################
+parscfscmsmemd2d2x,*mesh_rx_*Consumer_reserve_token,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_*Link_Consumer_reserve_req*,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_*Payload_Consumer_reserve_req*,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_Globals_Consumer_fatal,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_Globals_Consumer_viral,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_VN0_*Consumer*,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_ad_*Payload_Consumer_next_leg_valid*,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_ad_*Payload_Consumer_this_leg_rxmesh_id*,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_ak_*Payload_Consumer_next_leg_valid*,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_ak_*Payload_Consumer_this_leg_rxmesh_id*,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_akc_*Payload_Consumer_next_leg_valid*,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_akc_*Payload_Consumer_this_leg_rxmesh_id*,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_bl_*Payload_Consumer_next_leg_valid*,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_bl_*Payload_Consumer_this_leg_rxmesh_id*,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_ll_cr_*Link_Consumer_dst_rxmesh_id*,in,194,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_rx_*_reserve_token*,in,194,uclk_mem,r,30
+
+parscfscmsmemd2d2x,*mesh_rx_*_*Link_Producer_reserve_req*,out,120,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*_*Payload_Producer_reserve_req*,out,120,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*_Globals_Producer_fatal,out,120,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*_Globals_Producer_viral,out,120,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*_ad_*Payload_Producer_next_leg_valid*,out,120,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*_ad_*Payload_Producer_this_leg_rxmesh_id*,out,120,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*_ak_*Payload_Producer_next_leg_valid*,out,120,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*_ak_*Payload_Producer_this_leg_rxmesh_id*,out,120,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*_akc_*Payload_Producer_next_leg_valid*,out,120,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*_akc_*Payload_Producer_this_leg_rxmesh_id*,out,120,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*_bl_*Payload_Producer_next_leg_valid*,out,120,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*_bl_*Payload_Producer_this_leg_rxmesh_id*,out,120,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*_ll_cr_*Link_Consumer_dst_rxmesh_id*,out,120,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_rx_*_reserve_token*,out,120,uclk_mem,r
+
+parscfscmsmemd2d2x,*mesh_tx_*Globals_Consumer_fatal*,in,114,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_tx_*Globals_Consumer_viral*,in,114,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_tx_*Consumer_reserve_token,in,114,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_tx_*_ad_*Payload_Consumer_reserve_req*,in,114,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_tx_*_ad_*Payload_Consumer_this_leg_txmesh_id*,in,114,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_tx_*_ak_*Payload_Consumer_reserve_req*,in,114,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_tx_*_ak_*Payload_Consumer_this_leg_txmesh_id*,in,114,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_tx_*_akc_*Payload_Consumer_this_leg_txmesh_id*,in,114,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_tx_*_bl_*Payload_Consumer_this_leg_txmesh_id*,in,114,uclk_mem,r,30
+parscfscmsmemd2d2x,*mesh_tx_*_ll_cr_*Link_Consumer_dst_txmesh_id*,in,114,uclk_mem,r,30
+
+parscfscmsmemd2d2x,*mesh_tx_*Globals_Producer_fatal*,out,63,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_tx_*Globals_Producer_viral*,out,63,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_tx_*Producer_reserve_token,out,63,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_tx_*_ad_*Payload_Producer_reserve_req*,out,63,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_tx_*_ad_*Payload_Producer_this_leg_txmesh_id*,out,63,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_tx_*_ak_*Payload_Producer_reserve_req*,out,63,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_tx_*_ak_*Payload_Producer_this_leg_txmesh_id*,out,63,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_tx_*_akc_*Payload_Producer_this_leg_txmesh_id*,out,63,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_tx_*_bl_*Payload_Producer_this_leg_txmesh_id*,out,63,uclk_mem,r
+parscfscmsmemd2d2x,*mesh_tx_*_ll_cr_*Link_Producer_dst_txmesh_id*,out,63,uclk_mem,r
+

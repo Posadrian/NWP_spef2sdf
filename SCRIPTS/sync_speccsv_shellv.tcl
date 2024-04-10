@@ -37,13 +37,18 @@ foreach shell $shell_files {
 	if [sizeof_collection [current_block -quiet]] { close_blocks * -force }
 	create_block $module 
         read_verilog $shell
+	foreach_in_collection port [get_ports] {
 
+	}
+        set both_existing_ports ""
         # Open the spec CSV file and iterate over each row
         set fp [open $var2 r]
 	set fpo [open ${base_name}_spec.csv.sync_to_shellv w]
 	set fpo2 [open ${base_name}_spec.csv.remove_basedon_shellv w]
+	set fpo3 [open ${base_name}_spec.csv.only_in_shellv w]
 	set header "Module,Port,PortType,Dir,Slack,Delay(ps),RefClock,RefClkEdge,RefClockPin,FeedthruPort,Status,Update,Comment"
 	puts $fpo $header
+	puts $fpo3 "shellv_only_port"
 	#puts $fpo2 $header
         # Read the first line (header) and ignore it
         gets $fp
@@ -57,16 +62,23 @@ foreach shell $shell_files {
             set module [lindex $fields 0]
             set port [lindex $fields 1]
             # Print the Module and Port values
-	    if [sizeof_collection [get_ports -quiet $port]] {
+	    set shellport [get_ports -quiet $port]
+	    if [sizeof_collection $shellport] {
+		    append_to_collection both_existing_ports $shellport 
 		    puts $fpo $line
 	    } else {
 		    puts $fpo2 $line
 	    }
 
         }
+	foreach_in_collection port [remove_from_collection [get_ports] $both_existing_ports] {
+		#ports only in shellv , 
+		puts $fpo3 [get_object_name $port] 
+	}
         close $fp
 	close $fpo
 	close $fpo2
+	close $fpo3
     }
 }
 

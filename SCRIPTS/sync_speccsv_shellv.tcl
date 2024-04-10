@@ -46,9 +46,11 @@ foreach shell $shell_files {
 	set fpo [open ${base_name}_spec.csv.sync_to_shellv w]
 	set fpo2 [open ${base_name}_spec.csv.remove_basedon_shellv w]
 	set fpo3 [open ${base_name}_spec.csv.only_in_shellv w]
+	set fpo4 [open ${base_name}_spec.csv.all_in_shellv w]
 	set header "Module,Port,PortType,Dir,Slack,Delay(ps),RefClock,RefClkEdge,RefClockPin,FeedthruPort,Status,Update,Comment"
 	puts $fpo $header
 	puts $fpo3 "shellv_only_port"
+	puts $fpo4 "shellv_all_port"
 	#puts $fpo2 $header
         # Read the first line (header) and ignore it
         gets $fp
@@ -71,7 +73,11 @@ foreach shell $shell_files {
 	    }
 
         }
-	foreach_in_collection port [remove_from_collection [get_ports] $both_existing_ports] {
+	set all_shell_ports [get_ports]
+	foreach_in_collection port $all_shell_ports {
+		puts $fpo4 [get_object_name $port]
+	}
+	foreach_in_collection port [remove_from_collection $all_shell_ports $both_existing_ports] {
 		#ports only in shellv , 
 		puts $fpo3 [get_object_name $port] 
 	}
@@ -79,6 +85,7 @@ foreach shell $shell_files {
 	close $fpo
 	close $fpo2
 	close $fpo3
+	close $fpo4
     }
 }
 

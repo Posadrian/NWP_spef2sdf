@@ -13,10 +13,24 @@ Jobs {
 }
 }
 
-task timingbuild
+task timingbuild_submit
 {
 SubmissionArgs --class SLES12&&256G&&4C
 DependsOn envchceck [OnSuccess] 
+Queue zsc15_express {
+Qslot /XPG/dmrio/be/fct 
+}
+Jobs {
+#source $ward/runs/dmrimh1/1276.4/sta_pt/outputs/run.all.csh
+#touch a
+${ward}/runs/dmrimh1/1276.4/sta_pt/outputs/run.all.csh 
+}	
+}
+
+task timingbuild_run
+{
+SubmissionArgs --class SLES12&&256G&&4C
+DependsOn timingbuild_submit [OnSuccess] 
 Queue zsc15_express {
 Qslot /XPG/dmrio/be/fct 
 }
@@ -29,7 +43,7 @@ ${ward}/runs/dmrimh1/1276.4/sta_pt/outputs/run.all.csh wait
 
 task timingbuild_break
 {
-DependsOn timingbuild [OnSuccess] 
+DependsOn timingbuild_run [OnSuccess] 
 SubmissionArgs --class SLES12&&5G
 Queue zsc15_express {
 Qslot /XPG/dmrio/be/fct 

@@ -1,0 +1,22 @@
+subfcnorthcap/northcap1/physonlymio1_1/arbmux_top_arbmux_cxlio_lpif_      800  ;# fblprx <=> pcie6tridelldp
+subfcnorthcap/northcap1/physonlymio1_1/cxlcm_host_tx_top_cxlcm_lpif_      250  ;# fblpl_txfcr <=> cxltx
+subfcnorthcap/northcap1/physonlymio1_1/cxlcm_host_rx_top_cxlcm_lpif_pl_   800  ;# fblpl_txfcr <=> cxlrx
+subfcnorthcap/northcap1/physonlymio1_1/fblptop_uio_0_fblp_uxi_lpif_shared_signals_ula_uio_uio_0_ULA_LPIF__Shared_Agent_ 350     ;# fblpl_txfcr <=> ula
+subfcnorthcap/northcap1/physonlymio1_1/fblptop_uio_0_fblp_uxi_per_port_lpif_signals_ula_uio_uio_0_ULA_LPIF__Perport_Agent_ 350  ;# fblpl_txfcr <=> ula
+subfcnorthcap/northcap1/physonlymio1_1/TFB_cxlcm_host_tx_1g_dvp_CTF_ctf_prev_TFB_fblp_pclk_15_8_dvp_CTF_ctf_ 250
+subfcnorthcap/northcap1/physonlymio1_1/fsa_cxps_tx_top_uio_0_pcie_txn_iosfsb_iosf_sb_cxps_tx_top_pcie_txn_iosfsb_ 500
+subfcnorthcap/northcap1/physonlymio1_1/cxps_tx_top_side_pok_fsa_cxps_tx_top_uio_0_pcie_txn_iosfsb_side_pok_ 500
+subfcnorthcap/northcap1/physonlymio1_1/parmiofblpl_txfcr_mio_pcie_ret_rpt_nstf_ring_pkt_parmiopcie6tridelldp_mio_pcie_ret_rpt_pstf_ring_pkt_ 800
+subfcnorthcap/northcap1/physonlymio1_1/parmiopcie6tridelldp_mio_pcie_out_rpt_nstf_ring_pkt_parmiofblpl_txfcr_mio_pcie_in_rpt_pstf_ring_pkt_ 800
+subfcnorthcap/northcap1/physonlymio1_3/fsa_iommu_pwtrk_uio_0_IOSF_SB_Agent_iosf_sb_iommu_pwtrk_IOSF_SB_Agent_ 500  ;# iosf
+subfcnorthcap/northcap1/physonlymio1_3/iommu_iotlb_SFI_ 350  ;# otc <=> iommu_tlb
+subfcnorthcap/northcap1/physonlymio1_3/ufi_asf_hiop_agent_ufi_  325  ;# asfhiop <=> cpc
+subfcnorthcap/northcap1/physonlymio1_3/ufi_asf_iommu_agent_ufi_  200 ;# asfiommu <=> iommu_pwt
+subfcnorthcap/northcap4/parsocnorthcap4fill/cxlcm_host_rx_top_cxlcm_lpif_ 800  ;# fblpl_txfcr <=> cxlrx
+subfcnorthcap/northcap4/parsocnorthcap4fill/cxlcm_host_tx_top_cxlcm_lpif_ 250  ;# fblpl_txfcr <=> cxltx
+subfcnorthcap/northcap4/parsocnorthcap4fill/TFB_cxlcm_host_tx_1g_dvp_CTF_ctf_prev_TFB_fblp_pclk_15_8_dvp_CTF_ctf_next_trig_fabric_ 250  ;# fblpl_txfcr <=> cxltx
+subfcnorthcap/northcap4/physonlymio4_3/ufi_asf_hiop_agent_ufi_ 325   ;# asfhiop <=> cpc
+subfcnorthcap/northcap4/physonlymio4_3/ufi_asf_iommu_agent_ufi_ 200  ;# asfiommu <=> iommu_pwt
+subfcnorthcap/northcap4/physonlymio4_3/parmioasfhiop_mio_pcie_out_rpt_nstf_ring_pkt_parmiocpc_mio_pcie_in_rpt_pstf_ring_pkt 325 
+subfcnorthcap/northcap4/physonlymio4_3/parmiocpc_mio_pcie_ret_rpt_nstf_ring_pkt_parmioasfhiop_mio_pcie_ret_from_north_rpt_pstf_ring_pkt 800
+

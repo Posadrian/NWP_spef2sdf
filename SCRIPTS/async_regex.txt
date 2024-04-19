@@ -18,3 +18,7 @@ mbist_diag_done
 stf2_mode
 or_gate.*ldop
 isol_en_b
+QACTIVE
+POWERGOOD
+POWERGD
+STRAP

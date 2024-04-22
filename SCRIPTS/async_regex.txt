@@ -22,3 +22,6 @@ QACTIVE
 POWERGOOD
 POWERGD
 STRAP
+tie_low
+tie_high
+tieoff

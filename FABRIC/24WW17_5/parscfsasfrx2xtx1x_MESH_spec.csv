@@ -1,0 +1,67 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+
+###########################################################################################################################################
+## The following 4 lines are spec for Tier1  including Tier0 signals. 
+## The later sections for Tier0 will override these numbers.
+## The output numbers include Clk->Q delay.
+## The right ports are on uclk_io. The left ports are on uclk_mem.
+############################################################################################################################################
+
+## The ports on right edge.
+parscfsasfrx2xtx1x,*mesh_rx_dsc_in*,in,8.7,uclk_io,r,30
+parscfsasfrx2xtx1x,*sasf_rx_tile_mesh*_sasf_*_asc*,in,8.7,uclk_io,r,30
+parscfsasfrx2xtx1x,*mesh_rx_asc_out*,out,77,uclk_io,r
+parscfsasfrx2xtx1x,*sasf_rx_tile_mesh0_sasf_overflow_err_asc,out,77,uclk_io,r
+## Exception
+parscfsasfrx2xtx1x,*sasf_rx_tile_mesh*_sasf_pwrdnovrdn_asc,in,8.7,uclk_mem,r,30
+parscfsasfrx2xtx1x,sasf_rx_tile_mesh*_sasf_rx_my_rxmesh_id_asc*,in,8.7,uclk_mem,r,30
+
+
+## The ports on left edge.
+parscfsasfrx2xtx1x,*mesh_rx_asc_in*,in,8.7,uclk_mem,r,30
+parscfsasfrx2xtx1x,*sasf_tx_tile_sasf_*_dsc*,in,8.7,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_rx_dsc_out*,out,77,uclk_mem,r
+parscfsasfrx2xtx1x,*sasf_tx_tile_sasf_overflow_err_dsc,out,77,uclk_mem,r
+## Exception
+parscfsasfrx2xtx1x,*sasf_tx_tile_sasf_tx_my_txmesh_id_dsc*,in,8.7,uclk_io,r,30
+parscfsasfrx2xtx1x,sasf_tx_tile_sasf_pwrdnovrdn_dsc,in,8.7,uclk_io,r,30
+parscfsasfrx2xtx1x,sasf_rx_tile_mesh*_sasf_pwrdnovrdn_dsc,in,8.7,uclk_io,r,30
+parscfsasfrx2xtx1x,sasf_rx_tile_mesh*_sasf_rx_my_rxmesh_id_dsc,in,8.7,uclk_io,r,30
+
+
+###########################################################################################################################################
+####  Spec for Tier0 signals or valid signals. The output numbers include Clk->Q delay.
+###########################################################################################################################################
+
+## The ports on right edge.
+parscfsasfrx2xtx1x,*mesh_rx_dsc_in*Payload_Consumer_valid,in,132,uclk_io,r,30
+parscfsasfrx2xtx1x,*mesh_rx_dsc_in*Payload_Consumer_reserve_req,in,132,uclk_io,r,30
+parscfsasfrx2xtx1x,*mesh_rx_dsc_in*Payload_Consumer_reserve_token,in,132,uclk_io,r,30
+parscfsasfrx2xtx1x,*mesh_rx_dsc_in*Link_Consumer_valid,in,132,uclk_io,r,30
+parscfsasfrx2xtx1x,*mesh_rx_dsc_in*Link_Consumer_reserve_req,in,132,uclk_io,r,30
+parscfsasfrx2xtx1x,*mesh_rx_dsc_in*Link_Consumer_reserve_token,in,132,uclk_io,r,30
+
+parscfsasfrx2xtx1x,*mesh_rx_asc_out*Payload_Producer_valid,out,74,uclk_io,r
+parscfsasfrx2xtx1x,*mesh_rx_asc_out*Payload_Producer_reserve_req,out,74,uclk_io,r
+parscfsasfrx2xtx1x,*mesh_rx_asc_out*Payload_Producer_reserve_token,out,74,uclk_io,r
+parscfsasfrx2xtx1x,*mesh_rx_asc_out*Link_Producer_valid,out,74,uclk_io,r
+parscfsasfrx2xtx1x,*mesh_rx_asc_out*Link_Producer_reserve_req,out,74,uclk_io,r
+parscfsasfrx2xtx1x,*mesh_rx_asc_out*Link_Producer_reserve_token,out,74,uclk_io,r
+
+
+## The ports on left edge.
+parscfsasfrx2xtx1x,*mesh_rx_asc_in*Payload_Consumer_valid,in,132,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_rx_asc_in*Payload_Consumer_reserve_req,in,132,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_rx_asc_in*Payload_Consumer_reserve_token,in,132,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_rx_asc_in*Link_Consumer_valid,in,132,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_rx_asc_in*Link_Consumer_reserve_req,in,132,uclk_mem,r,30
+parscfsasfrx2xtx1x,*mesh_rx_asc_in*Link_Consumer_reserve_token,in,132,uclk_mem,r,30
+
+parscfsasfrx2xtx1x,*mesh_rx_dsc_out*Payload_Producer_valid,out,74,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_rx_dsc_out*Payload_Producer_reserve_req,out,74,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_rx_dsc_out*Payload_Producer_reserve_token,out,74,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_rx_dsc_out*Link_Producer_valid,out,74,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_rx_dsc_out*Link_Producer_reserve_req,out,74,uclk_mem,r
+parscfsasfrx2xtx1x,*mesh_rx_dsc_out*Link_Producer_reserve_token,out,74,uclk_mem,r
+
+

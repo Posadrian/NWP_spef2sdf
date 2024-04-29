@@ -25,3 +25,6 @@ STRAP
 tie_low
 tie_high
 tieoff
+ubr_.*_ubr_pmon_freeze
+ubr_.*_ubr_reset_CG_WAKE
+ubr_.*_ubr_boot_config_CONFIGDONE

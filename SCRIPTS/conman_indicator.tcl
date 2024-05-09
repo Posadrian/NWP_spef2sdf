@@ -1,6 +1,6 @@
 echo "#Instance,Template" > template_inst_mapping.txt
 foreach_in_collection cell [get_cells -hier * -filter "ref_name!~g1* && ref_name !~*logic*"] {
-    echo "[get_obj $cell],[ga $cell ref_name]" >> template_inst_mapping.txt
+    echo "[get_obj $cell],[get_attr $cell ref_name]" >> template_inst_mapping.txt
 }
 
 ##################################################

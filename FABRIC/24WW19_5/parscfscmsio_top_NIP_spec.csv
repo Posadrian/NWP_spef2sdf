@@ -1,0 +1,43 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+
+###########################################################################################################################################
+### The following lines are for NIP interface to Bridge.
+###########################################################################################################################################
+
+## Adding tighter spec for *_ad_*NIP*__Add__* than the computed internal delay 213.
+parscfscmsio_top,*_ad_*NIP*__Add__*,in,178,uclk_io,r,30
+
+parscfscmsio_top,*_ad_*NIP*__Add__*_dst_id*,in,73,uclk_io,r,30
+parscfscmsio_top,*_ad_*NIP*__Add__*credit_valid*,out,169,uclk_io,r
+
+parscfscmsio_top,*_akc_*NIP*__Add__*,in,57,uclk_io,r,30
+parscfscmsio_top,*_akc_*NIP*__Add__*credit_valid*,out,162,uclk_io,r
+
+parscfscmsio_top,*_ak_*NIP*__Add__*,in,128,uclk_io,r,30
+parscfscmsio_top,*_ak_*NIP*__Add__*credit_valid*,out,142,uclk_io,r
+
+parscfscmsio_top,*_bl_*NIP*__Add__*,in,130,uclk_io,r,30
+parscfscmsio_top,*_bl_*NIP*__Add__*credit_valid*,out,189,uclk_io,r
+
+parscfscmsio_top,*_ad_drop_*_*NIP*__Drop__*,out,170,uclk_io,r
+parscfscmsio_top,*_ad_drop_*_*NIP*__Drop__*,out,163,uclk_io,r
+parscfscmsio_top,*_akc_drop_*_*NIP*__Drop__*,out,170,uclk_io,r
+parscfscmsio_top,*_ad_drop_*_*NIP*__Drop__*,out,117,uclk_io,r
+parscfscmsio_top,*_ak_drop_1_*NIP*__Drop__*,out,192,uclk_io,r
+parscfscmsio_top,*_bl_drop_1_*NIP*__Drop__*,out,170,uclk_io,r
+parscfscmsio_top,*_bl_drop_1_*NIP*__Drop__*,out,180,uclk_io,r
+parscfscmsio_top,*_add_in_*NIP*__Globals_*,out,152,uclk_io,r
+
+## Adding tighter spec for *_drop_*_NIP__Globals_* than the computed internal delay 202.
+parscfscmsio_top,*_drop_*_*NIP*__Globals_*,in,175,uclk_io,r,30
+
+
+parscfscmsio_top,*_iv_go_*NIP*__Add__*credit_valid*,out,166,uclk_io,r
+
+
+## Adding tighter spec for *_iv_go_NIP__Add__* than the computed internal delay 116
+parscfscmsio_top,*_iv_go_*NIP*__Add__*,in,38,uclk_io,r,30
+
+
+parscfscmsio_top,*_iv_go_*NIP*__Add__*,in,116,uclk_io,r,30
+

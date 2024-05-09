@@ -28,3 +28,15 @@ tieoff
 ubr_.*_ubr_pmon_freeze
 CG_WAKE
 CONFIGDONE
+rsrc_adapt_ljpll_uclk_mem_rstw_adapt_ip_disable
+Rc_cfcio_ctrl.*wake_req
+rc_cfcio.*qaccept
+rc_cfcio.*qdeny
+fpc_cri.*reset_b
+fsa_qreq_n
+rc_mio_ew.*qaccept
+rc_mio_ew.*qdeny
+TFG2branch
+qaggr.*active
+qaggr.*req
+mio_dev_qacceptn

@@ -1,0 +1,5 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+parmioDxdieufi_uio_1,F2_LEFT_a2f_*_ubr*_d2d*_A2F*,in,5,uclk_mem,r,30
+parmioDxdieufi_uio_1,F2_LEFT_f2a_*_ubr*_d2d*_F2A*,out,65,uclk_mem,r
+parmioDxdieufi_uio_1,F2_RIGHT_a2f_*_ubr*_d2d*_A2F*,out,65,uclk_mem,r
+parmioDxdieufi_uio_1,F2_RIGHT_f2a_*_ubr*_d2d*_F2A*,in,5,uclk_mem,r,30

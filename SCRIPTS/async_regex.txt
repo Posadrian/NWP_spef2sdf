@@ -40,3 +40,4 @@ TFG2branch
 qaggr.*active
 qaggr.*req
 mio_dev_qacceptn
+ctech_or.*dop

@@ -1,0 +1,11 @@
+foreach f ( `ls *_spec.csv` )
+cp $f ${f}.dtfclk
+#awk 'BEGIN {FS=","; OFS=",";} {if ($11 == "" && (($2 ~ /dtf_/ && $7 ~ /dtfclk/) || $2 ~ /dtf.*arbiter2dst/ || $2 ~ /dtf*Signals_Producer/ || $2 ~ /dtf*arbiter2encoder/ || $7 ~ /dtfclk1/)) {if ($7 ~ /dtfclk1/) {$9 = dtfclk1} else {$7 = "dtfclk"} ; $6 = 250 ; $12 = "UNACK" ; $8 = "r" ; if ($11 ~ /DE_REQ/ ) { $11 = "STO_UPD"} else {$11 = "DEF"}; } print}' ${f}.dtfclk > $f
+awk 'BEGIN {FS=","; OFS=",";} {if (($11 == "" || $11 == "DEF") && (($2 ~ /dtf_/ && $7 ~ /dtfclk/) || $2 ~ /dtf.*arbiter2dst/ || $2 ~ /dtf*Signals_Producer/ || $2 ~ /dtf*arbiter2encoder/ || $7 ~ /dtfclk1/)) {if ($7 ~ /dtfclk1/) {$9 = dtfclk1} else {$7 = "dtfclk"} ; $6 = 250 ; $12 = "UNACK" ; $8 = "r" ;  } print}' ${f}.dtfclk > $f
+end
+
+#sed -i 's/\(,dtfclk,.,\)default_clk,/\1dtfclk,/' *spec.csv
+#sed -i 's/\(,dtfclk,.,\)ck_feedthru,/\1dtfclk,/' *spec.csv
+#sed -i 's/\(,dtfclk,.,\)NA,/\1dtfclk,/' *spec.csv
+#sed -i 's/\(,dtfclk,.,\),/\1dtfclk,/' *spec.csv
+#

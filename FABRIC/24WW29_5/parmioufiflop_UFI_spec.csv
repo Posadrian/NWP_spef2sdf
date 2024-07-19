@@ -1,0 +1,6 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+parmioufiflop,*ufi*agent_side*,in,20,lfclk_2g_mio,r,10
+parmioufiflop,*ufi*bridge_side*,in,25.0,lfclk_2g_mio,r,30
+parmioufiflop,*ufi*agent_side*,out,75,lfclk_2g_mio,r
+parmioufiflop,*ufi*bridge_side*,out,75.0,lfclk_2g_mio,r
+

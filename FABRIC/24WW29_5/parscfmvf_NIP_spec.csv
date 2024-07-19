@@ -1,0 +1,48 @@
+Partition,Port-Regex,Dir,Delay(ps),RefClock,RefClkEdge,LibSetupTime
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ad_add_is_valid,out,98.4,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ad_add_header,out,98.4,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ad_add_dst_id,out,98.4,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ad_add_early_valid,out,98.4,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ad_add_credit_valid,in,38.4,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ak_add_port0_is_valid,out,102,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ak_add_port0_header,out,102,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ak_add_port0_dst_id,out,102,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ak_add_port0_early_valid,out,102,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ak_add_port0_credit_valid,in,42,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_bl_add_port0_is_valid,out,80.4,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_bl_add_port0_header,out,80.4,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_bl_add_port0_dst_id,out,180.4,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_bl_add_port0_credit_valid,in,120.4,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_bl_add_port0_early_valid,out,80.4,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_bl_data_add_port0_body,out,150.4,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_akc_add_port0_header,out,135,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_akc_add_port0_dst_id,out,135,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_akc_add_port0_is_valid,out,135,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_akc_add_port0_early_valid,out,135,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_akc_add_port0_credit_valid*,in,20,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ad_drop_port*_is_valid,in,243.8,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ad_drop_port*_header,in,234.8,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ad_drop_port*_early_valid,in,70,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ak_drop_port*_is_valid,in,155,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ak_drop_port*_header,in,113.8,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_ak_drop_port*_early_valid,in,36,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_bl_drop_port*_valid,in,67,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_bl_drop_port*_header,in,67,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_bl_data_drop_port*_body,in,42,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_akc_drop_port*_header,in,42,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_akc_drop_port*_*_valid,in,42,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_add_global_nip_global*,out,102,uclk_mem,r,NA
+# bit 2 of the NIP add global bus has more logics than the other bits
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_add_global_nip_global[2],out,178.8009909,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_drop_global_port*_nip_global*,in,102,uclk_mem,r,30
+# bit 2 of the NIP drop global bus has more logics than the other bits
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_drop_global_port*_nip_global[2],in,198.8009909,uclk_mem,r,30
+
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_add_init_port0_rx_link_avail,in,82,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_add_init_port0_tx_link_avail,out,102,uclk_mem,r,NA
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_drop_init_port*_tx_link_avail,in,42,uclk_mem,r,30
+parscfmvf,sbpe_parscfmvf_mvfpar_hamvf_nip_drop_init_port*_rx_link_avail,out,102,uclk_mem,r,NA
+
+#additional spec for rdt bits from Eswar
+parscfmvf,*resource_utilization_out*,out,200,uclk_mem,r,
+parscfmvf,*resource_utilization_in*, in,50,uclk_mem,r,30

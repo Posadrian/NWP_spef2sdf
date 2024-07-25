@@ -1,0 +1,262 @@
+# EC Standard Login Environment -*- sh -*-
+# user .aliases file
+# $Source: /usr/cvs/cvsrep/ec_environ-1.0/release/user/aliases,v $
+# $Revision: 1.1 $
+
+# You may place your personal aliases here or in .cshrc.$USER
+#
+# examples:
+# alias . exit
+# alias e emacs
+# alias telnet ssh2
+
+
+# EC Standard Login Environment -*- sh -*-
+# user .aliases file
+# $Source: /usr/cvs/cvsrep/ec_environ-1.0/release/user/aliases,v $
+# $Revision: 1.1 $
+
+# You may place your personal aliases here or in .cshrc.$USER
+
+
+## general
+#alias check_home_disk `/usr/intel/bin/ncdu --exclude ~/.snapshot ~/`
+alias getsamba '/nfs/sc/disks/sdg74_3594/fct_central/socsd-specmanager_db/getsamba "\!*"'
+alias getww 'workweek | awk '"'"'{print $5}'"'"''
+alias rm 'rm -f'
+alias cp 'cp -p'
+alias ealiases 'emacs ~pvijayak/.aliases'
+alias senv 'setenv DISPLAY "\!*"'
+alias f 'find . -iname "\!*" -print '
+#alias e '/usr/bin/emacs \!* &'
+alias e 'emacs \!* &'
+alias l less -SIn
+alias c 'cat \!* |l'
+alias cz 'gzcat \!* |l'
+alias m most
+##alias h history
+alias clr clear
+alias x exit
+alias t 'xterm&' 
+alias ll ls -lrth
+alias title 'echo -n "\033]0;\!*\007" '
+#alias h 'cd /nfs/sc/proj/mpg/gwa_pvijayak'
+alias model 'cd /nfs/sc/disks/sdg74_2314/ali1/for_soc_only/MODEL_links'
+alias w 'cd $WORKAREA'
+alias wa 'cd $WORKAREA;pwd'
+alias h 'cd /nfs/sc/proj/skx/skx190/pvijayak'
+#alias d1 'cd /nfs/sc/proj/skx/skx_fct01/'
+#alias d1 'cd /nfs/sc/proj/skx/skx024/pvijayak/'
+alias d1 'cd /nfs/sc/proj/skx/fct_ebm/pvijayak/'
+alias gen 'cd /nfs/sc/proj/skx/skx340'
+alias gen1 'cd /nfs/sc/proj/skx/skx179/pvijayak'
+alias home 'cd /nfs/sc/disks/sdg74_0635/pvijayak/home_data/'
+alias icx1 'cd /nfs/sc/disks/sdg74_0635/pvijayak/'
+#alias icx2 'cd /nfs/sc/disks/sdg74_1534/pvijayak/'
+alias icx3 'cd /nfs/sc/disks/sdg74_2274/pvijayak/'
+alias icx4 'cd /nfs/sc/disks/sdg74_2674/pvijayak/'
+alias skx1 'cd /nfs/sc/proj/skx/skx1040/pvijayak/'
+alias skx2 'cd /nfs/sc/proj/skx/skx934/pvijayak/'
+alias sprm0 'cd /nfs/sc/disks/xpg.sprmccbe_fctconver.0001/pvijayak/'
+alias sprm1 'cd /nfs/site/disks/xpg.sprmccbe_flat.0001/pvijayak/'
+alias spr0 'cd /nfs/sc/disks/xpg_sprsp_0171/pvijayak/'
+alias spr1 'cd /nfs/sc/disks/xpg_sprsp_0274/pvijayak/'
+alias spr2 'cd /nfs/site/disks/xpg_sprsp_0324/pvijayak/'
+alias spr3 'cd /nfs/site/disks/xpg_sprsp_0331/pvijayak/'
+alias spr4 'cd /nfs/site/disks/xpg_sprsp_0370/pvijayak/'
+alias spr5 'cd /nfs/site/disks/xpg_sprsp_0358/pvijayak/'
+alias spra0 'cd /nfs/sc/disks/xpg_sprsp_0178/pvijayak/'
+alias spra1 'cd /nfs/site/disks/xpg_sprsp_0263/pvijayak'
+alias spragen 'cd /nfs/sc/disks/sdg74_3057/'
+alias emr0 'cd /nfs/site/disks/xpg_emrxcc_0061/pvijayak'
+alias emr1 'cd /nfs/site/disks/xpg_emrxcc_0062/pvijayak'
+alias emr2 'cd /nfs/site/disks/xpg_emrxcc_0081'
+
+#alias d4 'cd /nfs/sc/proj/skx/skx179/pvijayak/'
+alias fct01 'cd /nfs/sc/proj/skx/skx_fct01/pvijayak/'
+alias ep 'cd /nfs/sc/proj/skx/skx178/'
+alias ep1 'cd /nfs/sc/proj/skx/skx548/pvijayak'
+alias ep2 'cd /nfs/sc/proj/skx/skx409/pvijayak/'
+alias ep3 'cd /nfs/sc/proj/skx/skx521/pvijayak'
+alias ep4 'cd /nfs/sc/proj/skx/skx771/pvijayak'
+alias ep5 'cd /nfs/sc/proj/skx/skx825/pvijayak'
+alias beclk 'cd /p/skx/links/cr/be_clocks/'
+alias noise 'cd /nfs/sc/proj/skx/skx493/FCNoise'
+#alias pcu 'cd /nfs/sc/proj/skx/skx120/skx/pcutop/'
+#alias clk_reg 'cd /nfs/sc/proj/skx/skx452/pvijayak'
+alias vncsize '/usr/intel/pkgs/vnc/E4.4.2/vncconfig -set randr=\!*'
+alias vncresize 'xrandr -s \!*' 
+alias m1 'ssh scyodin0035'
+alias hm1 'cd /nfs/sc/disks/sdg74_0635/pvijayak/'
+alias rundp2 '~/rundp2'
+alias gonoa 'cd /p/hdk/archive/sdg74/noa/\!*'
+alias gnrc1 'cd /nfs/sc/disks/sdg74_3595/pvijayak/'
+alias gnrc2 'cd /nfs/sc/disks/xpg_gnr7nm_0011/pvijayak/'
+#alias gnrio1 'cd /nfs/sc/disks/xpg_gnr10nm_0008/pvijayak/10NM'
+alias gnrio2 'cd /nfs/sc/disks/sdg74_3589/pvijayak/'
+alias spec 'cd /nfs/sc/disks/sdg74_3589/SPEC'
+alias dmrio1 'cd /nfs/site/disks/xpg_dmrioh_0038/pvijayak'
+alias dmrc1 'cd /nfs/site/disks/xpg_dmrcpu_0012/pvijayak/'
+alias dmrhub1 'cd /nfs/site/disks/xpg_dmrhub_0122/pvijayak/'
+alias dmrhub2 'cd /nfs/site/disks/xpg_dmrhub_0156/pvijayak/'
+alias dmrhub3 'cd /nfs/site/disks/xpg_dmrhub_0156/xcai1/ConManWork/pvijayak/'
+alias dmrhub4 'cd /nfs/site/disks/xpg_dmrhub_0158/pvijayak/'
+alias dmrhub5 'cd /nfs/site/disks/xpg_dmrhub_0622/pvijayak/'
+alias srf1 'cd  /nfs/site/disks/dcsg_0149/pvijayak/'
+alias srf0 'cd /nfs/site/disks/dcsg_0876/pvijayak/'
+alias srf2 'cd /nfs/site/disks/dcsg_1133/pvijayak/'
+alias srf3 'cd /nfs/site/disks/dcsg_1132/pvijayak/'
+
+#disk size check
+alias icrdiskspace /nfs/sc/disks/sdg74_0636/script/vrf/diskspace.icr
+
+
+#
+alias nbshellgnr  nbq -Psc_express4 -Q/XPG/gnr/be/fct -C300G -i 
+
+### GREP
+
+#alias g 'egrep -i -E -r --color \!*'
+alias g 'egrep -i -E --color \!*'
+alias fgi 'fgrep -i --color \!*'
+alias gv 'egrep -v -i -E  --color \!*'
+alias zg 'zegrep -i -E --color \!*'
+alias g_io 'clr;g put_delay \!:1/dp/outputs/icc2/*/timing_nominal/*_io_constraints.tcl|g -v '"'"'\.sat_|\.sun_|\.mon_|\.tue_|\.wed_|\.thu_|\.fri_'"'"'|g '"'"'\!:2'"'"''
+alias g_tspec 'g '"'"'_delay|set_segment'"'"' \!:1*tspec |g '"'"'\!:2'"'"''
+alias g_v 'clr;g '"'"'^ *[a-z_0-9A-Z]* *#\(|^ *input|^ *output|^ *[a-z_0-9A-Z]* [a-z0-9_A-Z]* *\(|\!:2'"'"' \!:1|g -B1 '"'"'\!:2'"'"''
+alias g_v_s 'clr;g '"'"'^ *[a-z_0-9]* [a-z0-9_]* *\(|\!:2'"'"' \!:1'
+alias g_s 'c \!:1 | g '"'"'^S|\!:2|CELL:'"'"'|  g -v -B 1 "^S" |c'
+alias tggrep "~/aliases.csh tggrep"
+alias tsl_gr '/nfs/site/home/alei/gregoryf/FCPV_UTILS/tsl_grep.pl -p \!:1 -t \!:2'
+alias g_fub 'g '"'"'\!*'"'"' $FCT_GOLDEN/system/info/4netlist/skxhccex.info'
+#### golden check in
+alias gp_client "/p/mpg/proc/common2/utils/tool_utils/advanced_archive_ci/latest/client.tcl"
+
+alias Gcp "gp_client rcp_preserve"
+alias Gmkdir "gp_client mkdir"
+alias Gln  "gp_client ln"
+alias Grmlink "gp_client rmlink"
+alias Gclean "gp_client clean"
+alias Gtouch "gp_client touch"
+alias Gis_access_able "gp_client is_access_able"
+alias Gmtime "gp_client mtime"
+alias Gzip_preserve "gp_client zip_preserve"
+
+
+alias sigtrace '~amkrishn/sigtrace.sh'
+
+
+
+
+################### APV #####################################
+alias fct_model 'cd /nfs/site/proj/mpg/proc/projects/skxpf/central_data/fct/fctiming/MODEL_POINTERS'
+alias fct_model_l 'cd /nfs/site/proj/mpg/proc/projects/skxpf/central_data/fct/fctiming/MODEL_POINTERS/latest_skxhccex'
+alias fct_model_p 'cd /nfs/site/proj/mpg/proc/projects/skxpf/central_data/fct/fctiming/MODEL_POINTERS/prod_skxhccex'
+alias fct_golden 'cd /nfs/site/proj/mpg/proc/projects/skxpf/central_data/fct/fctiming/skx/GOLDEN_AREA'
+alias fct_scripts 'cd /p/mpg/proc/common2/da_utils/fct_skxpf/bin'
+alias apv_dir 'cd /nfs/site/proj/mpg/cad_suse/em64t_linux26/apv/apv.ww41a.13'
+alias apvproj_dir 'cd /p/mpg/proc/common2/utils/tool_utils/apv_proj/skxuncore.ww41a.13'
+alias da_utils 'cd /p/mpg/proc/common2/da_utils'
+alias apvsetup 'skxuncore -t apv_proj -mi cdr2 -ov . -n '"''"' -b \!*'
+
+### RTL
+alias rtlun 'cd /p/skx/rtl/models/uncore/uncore_cte-ertl-skx-a0-latest/'
+
+alias sshpkill 'ssh \!* "ps -elf | head -1 && ps -elf | grep $USER | grep -v grep | grep -v ps && echo && echo "^^^^ processes running on host that will be killed ^^^^ " && echo && pkill -15 -u $USER " && (echo "ran SIGTERM, sleeping 20 seconds then running SIGKILL...\n"; sleep 20; ssh \!* "pkill -9 -u $USER") || echo "\nNo processes by $USER were running on that host!"'
+
+
+## netlist
+alias nethsx 'cd /p/skx/skx063/hsx_netlists_2012/'
+alias netskx 'cd /p/skx/skx063/netlists/skxpf_2012/'
+
+
+
+
+######## HSW ##################
+##alias hswrtl 'source /nfs/pdx/proj/hsw/rtl/env/rtl.rc'
+#alias a0r2 '/p/dpg/proc/bin/setproj -p hsw -cfg A0R2 -sharedlib'
+##alias q0r2 '/p/dpg/proc/bin/setproj -p hsw -cfg 4MQ0 -sharedlib'
+#alias q0r2 '/p/dpg/proc/bin/setproj -p hsw -cfg 2HQ0 -sharedlib'
+#alias b0 '/p/dpg/proc/bin/setproj -p hsw -cfg 4MB0R2 -sharedlib'
+#alias 4hq0 '/p/dpg/proc/bin/setproj -p hsw -cfg 4HQ0R2 -sharedlib'
+#alias 2hult '/p/dpg/proc/bin/setproj -p hsw -cfg 2HULTA0R2 -sharedlib'
+#alias bdw '/p/dpg/proc/bin/setproj -p bdw -cfg 6HSUPERA0R1'
+#
+#alias hswrtl 'cd /p/hsw/archive/rtl/models/uncore/uncore-ertl-hsw-a0-latest/target/part_uncore_te_nlapp/'
+#alias setupf 'setenv fub \!* ;setup -fub $fub -ov $PWD -n "" -t sdp -b fivrfpt:fivrllcfcma:fivrsafcma:fivrcorefcma:fivrsensecorea:fivrsenseioa:fivrsenseioaa:fivrsensera:fivrsensesaa:fivrsensesfra:fivroutioaifdima:fivroutsaioifdima:fivrlvra:fivrlvropsa:fivrlvrbigopsa:analog:$fub'
+#alias setupsap 'setup  -t sap -ov $PWD  -b hswpkg -ot hsw_sap.ot -d'
+#alias hier 'cd /nfs/site/disks/hsw.vlw.05/proj_vlw/db/specadvisor/HSWAlatest/specadvisor_hsw_db/'
+alias setup_session 'less $SETUP_SESSION_FILE | grep -E "# /.*setup"'
+alias setproj_session 'uestat'
+alias bi 'blocks_info.pl -fval name=\!:1 -headers \!:2'
+#alias tsl '$PRS2TSL/prs2tsl.pl -cell \!* -no_config'
+#
+#alias bvrcmp 'bevrcmp.pl -new $WARD/tango/analysis/\!:1.bvr -old \!:2/collateral/tango/\!:.bvr.gz'
+#alias trace 'tracereader.pl -in $WARD/tango/analysis/$fub.max.trace.gz &'
+#alias review '$FUB_REVIEW/bin/review_gui.pl -fub $fub &'
+
+
+#alias stage_apv 'setenv fn `basename $WARD`;section_data_turnin.pl  > $WARD/{$fn}_section_data_turnin.log &'
+
+
+
+
+#alias setvnc 'vncserver -geometry 1300x900 -depth 24'
+#alias csdvnc 'csd -group dpg -proj xhost -local'
+#alias s 'ssh plxc20053'
+#alias s1 'ssh plxc16503'
+#alias csd 'csd -group ccdo -pool design \!*'
+#alias vncresize '~lalexan/vncresizescript.pl &'
+#alias goertl 'cd /p/hsw/archive/fct/\!*/FCT_INDICATORS/RTLSync/uncore/'
+#alias gosa 'cd /p/hsw/archive/fct/\!*/hsw_models/latest_hsw/spec_advisor/xml/'
+#alias rtlq0 'cd /p/hsw/rtl/models/fc/fc-ertl-hsw-q0-latest'
+#alias rtlb0 'cd /p/hsw/rtl/models/fc/fc-ertl-hsw-b0-latest'
+#alias rtlcrw 'cd /p/hsw/rtl/models/fc/fc-ertl-crw-q0-latest'
+#alias rtlult 'cd /p/hsw/rtl/models/fc/fc-ertl-ult-a0-latest'
+#alias noisecrw 'cd /nfs/site/disks/hsw.work.531/noise06/fcn/hsw4HQ0/hswpkg/'
+#alias goana 'cd /p/hsw/rtl/models/analog/analog-ertl-hsw-b0-latest/'
+#alias godadb ' cd /p/hsw/work/dadb01/fcl/NETLIST/hsw_A0/extreme/sch_hier/'
+#alias gw 'cd `~jdmorgan/bin/alias_gotoward.pl \!*`'
+#alias sap 'l /p/dpg/proc/projects/db_root/hsw/\!:1_hsw/net/HSW\!:2latest/\!:1_hsw_net/v/\!:1.v'
+#alias saprep 'l /p/dpg/proc/projects/db_root/hsw/\!:1rep_hsw/net/HSW\!:3latest/\!:1rep_hsw_net/v/\!:2.v'
+#alias gofcic ' cd /p/hsw/archive/fct/\!*/hsw_models/latest_hswpkg_layout'
+#alias gofct ' cd /p/hsw/archive/fct/\!*/hsw_models/latest_hsw'
+#alias godaw 'cd /p/hsw/work/fcic01/fcic_da_area/'
+#alias net 'l /p/hsw/archive/fcl/\!:1/HSW_FC_NETLIST_latest/integration/log/\!:2__v_to_Sn__nike_netlister.log'
+#
+#alias t0 '/p/dpg/proc/bin/setproj -p wsm -cfg T0REV2'
+#alias d0 '/p/dpg/proc/bin/setproj -p wsm -cfg D0'
+#alias ward 'setenv WARD `apwd`' 
+
+
+################# SA ##########################################
+
+alias co 'spec_advisor.pl -scope \!* -co -uncompressed '
+alias ci 'spec_advisor.pl -scope \!* -ci'
+#alias cosap 'sap.pl -scope \!* -co -unc'
+#alias cisap 'sap.pl -scope \!* -ci'
+#
+#
+#alias sagen 'setenv fub \!* ;~dmpawlow/scripts/wsm_scripts/saGen.pl -cxml {$fub}.cxml -fubname $fub'
+#
+#alias vect_comp '~jdmorgan/scripts/err_vect_comp.pl -edge_ignore -num_ignore'
+#
+#alias ertl_view 'l hswpkg_ertlsync.xml | g -v matched| g '"'"'fub="fivr|name="vccf"|name="vccfsa"|fub="llcs'"'"'|g -v '"'"'fub="rep|"vccf".*rcvfub="hswpkg|fub="ck'"'"
+#
+#alias g_tlog 'g '"'"'\-E|\-W'"'"' $WARD/netlists/mkisp/${PROJECT}pkg__v_to_Sn__nike_netlister.log | egrep -v "Cell template|Creating BlackBox for cell" |g "\!*" |l'
+#
+#
+######## FEV###############
+#
+#alias map 'echo enter model,pocket,map,config;~sssidoro/PERL_TCL/hswrls_pockets_map.pl -model \!:1 -pockets "\!:2" -map \!:3 -config \!:4'
+#
+#
+#### STO#####
+#alias p 'zcat \!:1 | awk '\''/ber \!:2 .../,/END OF PATH/'\''| less -S'
+#alias bvr_fub 'setenv fub \!:1; l /p/hsw/archive/fub/$fub/bvr_noa/HSW\!:2LATEST/tango/analysis/${fub}.bvr.gz'
+#alias fcic_net '~/perl/scripts/icstag.pl -net \!* |l'
+
+#alias skxpf /nfs/site/proj/mpg/proc/cad/em64t_linux26/uesetup/uesetup -p skxpf -hp skxpf -d -pr 1272.4
+
+
+##########################################################

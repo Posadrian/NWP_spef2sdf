@@ -37,9 +37,9 @@ sed -i 's/\(^ *set_.*put_delay.*-clock \)mctrkrclk_ddr\(.*\)/\1mctrkrclk_ddr\2\n
 
 #sed -i 's/\(^ *set_.*put_delay.*-clock \)dficlk\(.*\)/\1dficlk\2\nif {[get_clocks -quiet dficlk_mcr] ne ""} {\1dficlk_mcr\2}/' *_io_constraints.tcl 
 
-sed -i 's/if { \[get_clocks -quiet mcclk_ddr\] eq \"\" } {if { [get_clocks -quiet mcclk_mcr] eq "" } {\n  set specPeriod 1248.0\n  create_clock -name mcclk_mcr -period $specPeriod\n  set_clock_latency -source 0.0 mcclk_mcr\n  set_clock_latency 0 mcclk_mcr\n}\n\n\nif { [get_clocks -quiet mcclk_ddr] eq "" } {/' *_io_constraints.tcl
-sed -i 's/if { \[get_clocks -quiet dficlk_ddr\] eq \"\" } {if { [get_clocks -quiet dficlk_mcr] eq "" } {\n  set specPeriod 1248.0\n  create_clock -name dficlk_mcr -period $specPeriod\n  set_clock_latency -source 0.0 dficlk_mcr\n  set_clock_latency 0 dficlk_mcr\n}\n\n\nif { [get_clocks -quiet dficlk_ddr] eq "" } {/' *_io_constraints.tcl 
-sed -i 's/if { \[get_clocks -quiet mctrkrclk_ddr\] eq \"\" } {if { [get_clocks -quiet mctrkrclk_mcr] eq "" } {\n  set specPeriod 1248.0\n  create_clock -name mctrkrclk_mcr -period $specPeriod\n  set_clock_latency -source 0.0 mctrkrclk_mcr\n  set_clock_latency 0 mctrkrclk_mcr\n}\n\n\nif { [get_clocks -quiet mctrkrclk_ddr] eq "" } {/' *_io_constraints.tcl
+sed -i 's/if { \[get_clocks -quiet mcclk_ddr\] eq \"\" } {/if { [get_clocks -quiet mcclk_mcr] eq "" } {\n  set specPeriod 1248.0\n  create_clock -name mcclk_mcr -period $specPeriod\n  set_clock_latency -source 0.0 mcclk_mcr\n  set_clock_latency 0 mcclk_mcr\n}\n\n\nif { [get_clocks -quiet mcclk_ddr] eq "" } {/' *_io_constraints.tcl
+sed -i 's/if { \[get_clocks -quiet dficlk_ddr\] eq \"\" } {/if { [get_clocks -quiet dficlk_mcr] eq "" } {\n  set specPeriod 1248.0\n  create_clock -name dficlk_mcr -period $specPeriod\n  set_clock_latency -source 0.0 dficlk_mcr\n  set_clock_latency 0 dficlk_mcr\n}\n\n\nif { [get_clocks -quiet dficlk_ddr] eq "" } {/' *_io_constraints.tcl 
+sed -i 's/if { \[get_clocks -quiet mctrkrclk_ddr\] eq \"\" } {/if { [get_clocks -quiet mctrkrclk_mcr] eq "" } {\n  set specPeriod 1248.0\n  create_clock -name mctrkrclk_mcr -period $specPeriod\n  set_clock_latency -source 0.0 mctrkrclk_mcr\n  set_clock_latency 0 mctrkrclk_mcr\n}\n\n\nif { [get_clocks -quiet mctrkrclk_ddr] eq "" } {/' *_io_constraints.tcl
 
 
 #6
